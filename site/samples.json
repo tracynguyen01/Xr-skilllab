@@ -3,7 +3,7 @@
     "slug": "xr-skilllab",
     "title": "Warehouse Safety",
     "tagline": "XR SkillLab",
-    "pitch": "Step into a warehouse, choose a response for each hazard, and read a score built from fixed rules.",
+    "pitch": "Walk a connected warehouse from receiving to dispatch, choose a response for each hazard, and read a score built from fixed rules.",
     "tags": ["Live 3D", "2D fallback", "Transparent scoring", "Guided feedback"],
     "thumbnail": "samples/xr-skilllab/thumbnail.webp",
     "href": "samples/xr-skilllab/",

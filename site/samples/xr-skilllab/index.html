@@ -39,7 +39,7 @@ h1,h2,h3,p{margin:0}
 @keyframes halo{0%,100%{box-shadow:0 0 0 0 rgba(66,221,197,0)}50%{box-shadow:0 0 0 26px rgba(66,221,197,.35)}}
 @media (max-width:760px){[data-navlinks]{display:none!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-#demo{scroll-margin-top:78px}
+#demo,#process{scroll-margin-top:78px}
 .process-band{border-top:1px solid #2B3D55}
 .process-section{max-width:1200px;margin:0 auto;padding:48px 20px 36px}
 .process-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#42DDC5;margin-bottom:12px}
@@ -54,30 +54,36 @@ h1,h2,h3,p{margin:0}
 .process-journey::before{content:"";position:absolute;z-index:0;top:calc(var(--num)/2 - 1px);left:calc(var(--num)/2);right:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - var(--num) / 2);height:2px;background:#2B3D55;pointer-events:none}
 .process-stage{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px;counter-increment:stage}
 .process-rail{position:relative;z-index:1;height:var(--num)}
-.process-num{position:relative;display:grid;place-items:center;width:var(--num);height:var(--num);border-radius:999px;background:#0B1220;border:1px solid #2B3D55;color:#42DDC5;font-size:14px;font-weight:800}
+.process-num{position:relative;display:grid;place-items:center;width:var(--num);height:var(--num);border-radius:999px;background:#42DDC5;border:1px solid #42DDC5;color:#0B1220;font-size:14px;font-weight:800}
 .process-num::before{content:counter(stage)}
 .process-stage:not(:last-child)::after{content:"";position:absolute;z-index:1;top:calc(var(--num)/2 - 4px);left:calc(50% + var(--gap)/2 + var(--num)/2 - 4px);width:8px;height:8px;border-top:2px solid #42DDC5;border-right:2px solid #42DDC5;transform:rotate(45deg);pointer-events:none}
-.process-card{flex:1;min-width:0;background:#111C2E;border:1px solid #2B3D55;border-radius:16px;padding:12px 10px 14px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.3)}
+.process-card{flex:1;min-width:0;background:#111C2E;border:1px solid rgba(66,221,197,.72);border-radius:16px;padding:12px 10px 14px;box-shadow:0 0 0 1px rgba(66,221,197,.22),0 10px 30px rgba(0,0,0,.3)}
 .process-card h3{font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
 .process-card p{margin-top:6px;color:#B6C4D6;font-size:13px;line-height:1.45}
-.process-stage-live .process-num{background:#42DDC5;border-color:#42DDC5;color:#0B1220}
-.process-stage-live .process-card{border-color:rgba(66,221,197,.72);box-shadow:0 0 0 1px rgba(66,221,197,.22),0 10px 30px rgba(0,0,0,.3)}
 .process-badge{margin-top:10px;color:#42DDC5;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.35}
+.process-enter{margin-top:10px;width:100%;min-height:40px;border-radius:10px;border:1px solid rgba(66,221,197,.5);background:rgba(66,221,197,.12);color:#F5F8FC;font-size:13px;font-weight:700;cursor:pointer}
 .process-follow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:22px}
 .process-scope{flex:1 1 280px;max-width:740px;margin:0;color:#B6C4D6;font-size:15px;text-wrap:pretty}
-.process-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;background:#42DDC5;color:#0B1220;font-size:16px;font-weight:700;text-align:center}
+.process-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;border:0;background:#42DDC5;color:#0B1220;font-size:16px;font-weight:700;text-align:center;cursor:pointer}
 .process-cta:hover,.process-cta:focus{background:#6CE7D3;color:#0B1220;text-decoration:none}
+.stage-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage-chip{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(182,196,214,.2);background:rgba(17,28,46,.82);color:#F5F8FC;font-size:13px;font-weight:700;cursor:pointer}
+.stage-chip[aria-pressed="true"]{background:#42DDC5;color:#0B1220;border-color:#42DDC5}
+.stage-dock{position:absolute;left:308px;right:14px;top:72px;pointer-events:none;z-index:18}
+.inspector-2d{padding:188px 16px 24px}
+@media (min-width:861px){.inspector-2d{padding-left:310px;padding-top:196px}}
+@media (max-width:860px){.stage-dock{left:14px;right:14px;top:auto;bottom:78px}.inspector-2d{padding-top:210px;padding-bottom:28px}}
+@media (max-width:430px){.inspector-2d{padding-top:228px}}
 @media (min-width:900px){.process-card h3{font-size:14px}}
 @media (min-width:1100px){.process-card h3{font-size:15px}.process-card p{font-size:14px}}
 @media (min-width:768px) and (max-width:899px){.process-card{padding:10px 8px 12px}.process-journey{--gap:8px}}
 @media (max-width:767px){
   .process-journey{grid-template-columns:1fr;gap:12px}
   .process-journey::before{display:none}
-  .process-stage{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:start;background:#111C2E;border:1px solid #2B3D55;border-radius:16px;padding:14px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.3)}
-  .process-stage-live{border-color:rgba(66,221,197,.72);box-shadow:inset 3px 0 0 #42DDC5,0 10px 30px rgba(0,0,0,.3)}
-  .process-rail{grid-row:1 / span 3;grid-column:1;height:auto;align-self:start}
+  .process-stage{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:start;background:#111C2E;border:1px solid rgba(66,221,197,.72);border-radius:16px;padding:14px;box-shadow:inset 3px 0 0 #42DDC5,0 10px 30px rgba(0,0,0,.3)}
+  .process-rail{grid-row:1 / span 4;grid-column:1;height:auto;align-self:start}
   .process-card{display:contents}
-  .process-card h3,.process-card p{grid-column:2}
+  .process-card h3,.process-card p,.process-card .process-badge,.process-card .process-enter{grid-column:2}
   .process-card h3{font-size:17px;margin-top:4px}
   .process-card p{font-size:15px}
   .process-stage:not(:last-child)::after{top:auto;left:27px;bottom:-9px;border-top:0;border-right:2px solid #42DDC5;border-bottom:2px solid #42DDC5}
@@ -97,11 +103,11 @@ h1,h2,h3,p{margin:0}
       <span>Warehouse Safety</span>
     </a>
     <div data-navlinks="" style="display:flex;gap:4px">
+      <a href="#process" style="padding:8px 14px;border-radius:10px;color:#B6C4D6;font-weight:600;font-size:15px" style-hover="color:#F5F8FC;background:#17263B;text-decoration:none">Process</a>
       <a href="#demo" style="padding:8px 14px;border-radius:10px;color:#B6C4D6;font-weight:600;font-size:15px" style-hover="color:#F5F8FC;background:#17263B;text-decoration:none">Demo</a>
       <a href="#how" style="padding:8px 14px;border-radius:10px;color:#B6C4D6;font-weight:600;font-size:15px" style-hover="color:#F5F8FC;background:#17263B;text-decoration:none">How It Works</a>
-      <a href="#why" style="padding:8px 14px;border-radius:10px;color:#B6C4D6;font-weight:600;font-size:15px" style-hover="color:#F5F8FC;background:#17263B;text-decoration:none">Why It Matters</a>
     </div>
-    <button type="button" onClick="{{ openSim }}" style="display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:12px;border:0;background:#42DDC5;color:#0B1220;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s" style-hover="background:#6CE7D3">Try the Simulation</button>
+    <button type="button" onClick="{{ openSim }}" style="display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:12px;border:0;background:#42DDC5;color:#0B1220;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s" style-hover="background:#6CE7D3">Start Immersive Experience</button>
   </nav>
 </header>
 
@@ -111,28 +117,31 @@ h1,h2,h3,p{margin:0}
     <div style="position:relative;max-width:1200px;margin:0 auto;padding:72px 20px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;align-items:center">
       <div style="display:flex;flex-direction:column;gap:22px">
         <h1 id="heroTitle" style="font-size:clamp(38px,5.6vw,66px);font-weight:800;line-height:1.04;letter-spacing:-.03em;text-wrap:pretty">Learn by doing, not just watching.</h1>
-        <p style="font-size:18px;color:#B6C4D6;max-width:540px;text-wrap:pretty">Step inside an interactive warehouse, make real-world safety decisions, and get clear feedback on what you noticed and what to practise next.</p>
+        <p style="font-size:18px;color:#B6C4D6;max-width:540px;text-wrap:pretty">Walk a connected warehouse from receiving to dispatch, inspect the equipment in each zone, and make safety decisions with a score you can audit.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
-          <button type="button" onClick="{{ openSim }}" style="display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:12px;border:0;background:#42DDC5;color:#0B1220;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s" style-hover="background:#6CE7D3" style-active="transform:scale(.98)">Start the Simulation</button>
-          <a href="#how" style="display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:12px;border:1px solid #2B3D55;background:rgba(17,28,46,.6);color:#F5F8FC;font-size:16px;font-weight:600;white-space:nowrap;transition:border-color .2s" style-hover="border-color:#84BFFF;color:#F5F8FC;text-decoration:none">How It Works</a>
+          <button type="button" onClick="{{ openSim }}" style="display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:12px;border:0;background:#42DDC5;color:#0B1220;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s" style-hover="background:#6CE7D3" style-active="transform:scale(.98)">Start Immersive Experience</button>
+          <a href="#process" style="display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:12px;border:1px solid #2B3D55;background:rgba(17,28,46,.6);color:#F5F8FC;font-size:16px;font-weight:600;white-space:nowrap;transition:border-color .2s" style-hover="border-color:#84BFFF;color:#F5F8FC;text-decoration:none">See the six stages</a>
         </div>
         <p style="font-size:14px;color:#B6C4D6">Runs in your browser · No headset or account required</p>
       </div>
       <div style="position:relative;aspect-ratio:4/3;border-radius:16px;border:1px solid rgba(66,221,197,.28);box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 24px 60px rgba(0,0,0,.5),0 0 90px rgba(66,221,197,.14);overflow:hidden;background:#111C2E">
         <div ref="{{ heroRef }}" onPointerMove="{{ heroMove }}" onPointerLeave="{{ heroLeave }}" style="position:absolute;inset:0"></div>
+        <sc-if value="{{ sceneLoading }}" hint-placeholder-val="{{ true }}">
+          <div role="status" style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#B6C4D6;font-size:15px;background:#111C2E">Loading the warehouse environment…</div>
+        </sc-if>
         <sc-if value="{{ webglMissing }}" hint-placeholder-val="{{ false }}">
           <div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#B6C4D6;font-size:15px">3D preview isn't available on this device. The full exercise works in 2D.</div>
         </sc-if>
-        <div aria-hidden="true" style="position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(11,18,32,.7);backdrop-filter:blur(8px);font-size:12px;font-weight:600;color:#B6C4D6;pointer-events:none"><span style="width:8px;height:8px;border-radius:50%;background:#42DDC5"></span>Live 3D · the same scene you'll explore</div>
+        <div aria-hidden="true" style="position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(11,18,32,.7);backdrop-filter:blur(8px);font-size:12px;font-weight:600;color:#B6C4D6;pointer-events:none"><span style="width:8px;height:8px;border-radius:50%;background:#42DDC5"></span>Live 3D · complete warehouse overview</div>
       </div>
     </div>
   </section>
 
   <section aria-label="Capabilities" style="border-top:1px solid #2B3D55;border-bottom:1px solid #2B3D55;background:#0D1526">
     <div style="max-width:1200px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
-      <div style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:10px;border:1px solid #2B3D55;display:grid;place-items:center;color:#42DDC5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></svg></span><span style="font-weight:600">Real-time 3D scenario</span></div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:10px;border:1px solid #2B3D55;display:grid;place-items:center;color:#42DDC5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path></svg></span><span style="font-weight:600">Connected 3D warehouse</span></div>
       <div style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:10px;border:1px solid #2B3D55;display:grid;place-items:center;color:#42DDC5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 16V10M12 16V5M17 16v-3"></path></svg></span><span style="font-weight:600">Transparent scoring</span></div>
-      <div style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:10px;border:1px solid #2B3D55;display:grid;place-items:center;color:#42DDC5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H10l-5 4z"></path></svg></span><span style="font-weight:600">Personalised coaching</span></div>
+      <div style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:10px;border:1px solid #2B3D55;display:grid;place-items:center;color:#42DDC5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H10l-5 4z"></path></svg></span><span style="font-weight:600">Rules-based feedback</span></div>
       <div style="display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:10px;border:1px solid #2B3D55;display:grid;place-items:center;color:#42DDC5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"></rect><path d="M7 11h1M11 11h1M15 11h1M8 14h8"></path></svg></span><span style="font-weight:600">Accessible 2D mode</span></div>
     </div>
   </section>
@@ -150,7 +159,7 @@ h1,h2,h3,p{margin:0}
           </div>
         </div>
         <h3 style="font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px"><span style="color:#42DDC5;margin-right:8px">01</span>Explore</h3>
-        <p style="color:#B6C4D6">Move through a lit, working warehouse and look closely at what's actually there.</p>
+        <p style="color:#B6C4D6">Move through receiving, storage, picking, packing and dispatch in one connected warehouse.</p>
       </div>
       <div style="background:#111C2E;border:1px solid #2B3D55;border-radius:16px;padding:20px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.3)">
         <div aria-hidden="true" style="height:150px;border-radius:12px;background:#0B1220;border:1px solid #2B3D55;display:grid;place-items:center;margin-bottom:18px">
@@ -161,23 +170,23 @@ h1,h2,h3,p{margin:0}
           </div>
         </div>
         <h3 style="font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px"><span style="color:#42DDC5;margin-right:8px">02</span>Decide</h3>
-        <p style="color:#B6C4D6">Choose how you'd respond to each hazard. Every choice is recorded and scored by fixed rules.</p>
+        <p style="color:#B6C4D6">Choose how you'd respond to each stage hazard. Every choice is recorded and scored by fixed rules.</p>
       </div>
       <div style="background:#111C2E;border:1px solid #2B3D55;border-radius:16px;padding:20px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.3)">
         <div aria-hidden="true" style="height:150px;border-radius:12px;background:#0B1220;border:1px solid #2B3D55;display:grid;place-items:center;margin-bottom:18px">
           <svg width="96" height="96" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#17263B" stroke-width="8"></circle><circle cx="40" cy="40" r="30" fill="none" stroke="#42DDC5" stroke-width="8" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="38" transform="rotate(-90 40 40)" style="animation:gaugeFill 4s ease-in-out infinite"></circle></svg>
         </div>
         <h3 style="font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px"><span style="color:#42DDC5;margin-right:8px">03</span>Improve</h3>
-        <p style="color:#B6C4D6">Get a transparent score, a hazard-by-hazard review and coaching on what to practise next.</p>
+        <p style="color:#B6C4D6">Get a transparent score out of 100, a hazard-by-hazard review, and stage-specific practice notes.</p>
       </div>
     </div>
   </section>
 
   <section id="process" class="process-band" aria-labelledby="processTitle">
     <div class="process-section">
-      <p class="process-kicker">Where this scene sits</p>
+      <p class="process-kicker">Enter the warehouse</p>
       <h2 id="processTitle">End-to-end process</h2>
-      <p class="process-lede">A fictional illustrative educational overview of how goods can move through a warehouse. It is not a real warehouse procedure, a certification, AI coaching, or a live digital twin.</p>
+      <p class="process-lede">A fictional illustrative educational overview of how goods can move through a warehouse. Choose a stage to open that zone in the connected 3D environment. It is not a real warehouse procedure, a certification, AI coaching, or a live digital twin.</p>
       <figure class="process-figure">
         <div class="process-plate">
           <picture>
@@ -185,57 +194,24 @@ h1,h2,h3,p{margin:0}
             <img src="../../assets/process/01-warehouse-safety.png" width="1672" height="941" alt="Fictional illustrative warehouse process overview: concept art of trucks, forklifts, storage racking, packing benches, and a dispatch dock. Stage names are in the text, not in the picture." loading="lazy" decoding="async">
           </picture>
         </div>
-        <figcaption class="process-caption">Fictional concept art for this overview. It is not a real site, a layout drawing, or an operating diagram.</figcaption>
+        <figcaption class="process-caption">Concept art used as a reference for the six stages. The playable environment is the interactive 3D warehouse, not this picture.</figcaption>
       </figure>
       <ol class="process-journey">
-        <li class="process-stage">
-          <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
-          <div class="process-card">
-            <h3>Receiving</h3>
-            <p>Goods arrive and are checked against delivery information.</p>
-          </div>
-        </li>
-        <li class="process-stage">
-          <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
-          <div class="process-card">
-            <h3>Inspection and check-in</h3>
-            <p>Loads and packaging are checked before entering storage.</p>
-          </div>
-        </li>
-        <li class="process-stage process-stage-live">
-          <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
-          <div class="process-card">
-            <h3>Put-away and storage</h3>
-            <p>Goods are moved into designated storage locations.</p>
-            <p class="process-badge">In this 3D scene</p>
-          </div>
-        </li>
-        <li class="process-stage process-stage-live">
-          <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
-          <div class="process-card">
-            <h3>Picking</h3>
-            <p>Items are retrieved to fulfil an order.</p>
-            <p class="process-badge">In this 3D scene</p>
-          </div>
-        </li>
-        <li class="process-stage">
-          <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
-          <div class="process-card">
-            <h3>Packing and consolidation</h3>
-            <p>Items are checked, packed, and prepared for dispatch.</p>
-          </div>
-        </li>
-        <li class="process-stage">
-          <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
-          <div class="process-card">
-            <h3>Dispatch</h3>
-            <p>Orders are staged, loaded, and sent to their destination.</p>
-          </div>
-        </li>
+        <sc-for list="{{ stageCards }}" as="st" hint-placeholder-count="6">
+          <li class="process-stage process-stage-live">
+            <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
+            <div class="process-card">
+              <h3>{{ st.title }}</h3>
+              <p>{{ st.summary }}</p>
+              <p class="process-badge">In this 3D warehouse</p>
+              <button type="button" class="process-enter" onClick="{{ st.enter }}">Enter {{ st.short }}</button>
+            </div>
+          </li>
+        </sc-for>
       </ol>
       <div class="process-follow">
-        <p id="processScope" class="process-scope">The live 3D scene covers forklift and aisle safety during put-away and storage, and during picking. Receiving, inspection and check-in, packing, and dispatch are context only and are not playable stages.</p>
-        <a class="process-cta" href="#demo" aria-describedby="processScope">Explore this stage in 3D</a>
+        <p id="processScope" class="process-scope">All six stages are playable in one connected warehouse. Movement of trucks, forklifts, conveyors and cartons is illustrative animation, not live operational data.</p>
+        <button type="button" class="process-cta" onClick="{{ openSim }}">Start Immersive Experience</button>
       </div>
     </div>
   </section>
@@ -244,18 +220,21 @@ h1,h2,h3,p{margin:0}
     <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
       <div>
         <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#42DDC5;margin-bottom:12px">Demo</p>
-        <h2 id="demoTitle" style="font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1">The Simulation</h2>
-        <p style="color:#B6C4D6;font-size:18px;margin-top:10px;max-width:600px;text-wrap:pretty">Four hazards are hidden in this warehouse. Find them, decide how to respond, and see exactly how your score was built.</p>
+        <h2 id="demoTitle" style="font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1">The immersive warehouse</h2>
+        <p style="color:#B6C4D6;font-size:18px;margin-top:10px;max-width:640px;text-wrap:pretty">Open the full-screen warehouse, move between the six zones, inspect equipment, and complete the safety assessment in 3D or 2D.</p>
       </div>
       <button type="button" onClick="{{ openSim }}" style="display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:12px;border:0;background:#42DDC5;color:#0B1220;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s" style-hover="background:#6CE7D3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>Launch full screen</button>
     </div>
     <div style="position:relative;aspect-ratio:16/9;min-height:min(300px,42vw);border-radius:16px;border:1px solid #2B3D55;overflow:hidden;background:#111C2E;box-shadow:0 30px 80px rgba(0,0,0,.5)">
       <div ref="{{ pageStageRef }}" style="position:absolute;inset:0"></div>
+      <sc-if value="{{ sceneLoading }}" hint-placeholder-val="{{ true }}">
+        <div role="status" style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#B6C4D6;background:#111C2E">Loading the warehouse environment…</div>
+      </sc-if>
       <sc-if value="{{ webglMissing }}" hint-placeholder-val="{{ false }}">
         <div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#B6C4D6">3D isn't available on this device. You can complete the full exercise in 2D.</div>
       </sc-if>
       <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:14px;background:rgba(17,28,46,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(182,196,214,.16)">
-        <div><p style="font-weight:700">Warehouse Safety Challenge</p><p style="font-size:14px;color:#B6C4D6">4 hazards · about 3 minutes · 3D or keyboard-friendly 2D</p></div>
+        <div><p style="font-weight:700">Warehouse Safety Challenge</p><p style="font-size:14px;color:#B6C4D6">{{ hazardCount }} hazards across 6 stages · 3D or keyboard-friendly 2D</p></div>
         <button type="button" onClick="{{ openSim }}" style="display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(66,221,197,.5);background:rgba(66,221,197,.12);color:#F5F8FC;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s" style-hover="background:rgba(66,221,197,.24)">Launch full screen</button>
       </div>
     </div>
@@ -294,7 +273,7 @@ h1,h2,h3,p{margin:0}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px">
       <div style="background:#111C2E;border:1px solid #2B3D55;border-radius:16px;padding:28px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.3)">
         <h3 style="font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px">Practice in context</h3>
-        <p style="color:#B6C4D6">Decisions in a realistic scene, not abstract quizzes. Learners notice hazards the way they would on the floor.</p>
+        <p style="color:#B6C4D6">Decisions sit in a recognisable warehouse process, not an isolated quiz. Learners notice hazards the way they would on the floor.</p>
       </div>
       <div style="background:#111C2E;border:1px solid #2B3D55;border-radius:16px;padding:28px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.3)">
         <h3 style="font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px">Measurable</h3>
@@ -302,7 +281,7 @@ h1,h2,h3,p{margin:0}
       </div>
       <div style="background:#111C2E;border:1px solid #2B3D55;border-radius:16px;padding:28px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.3)">
         <h3 style="font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px">Accessible anywhere</h3>
-        <p style="color:#B6C4D6">Browser-based, with a full keyboard 2D mode and no special hardware, so the same exercise reaches every learner.</p>
+        <p style="color:#B6C4D6">Browser-based, with a full keyboard 2D mode covering every stage, and no special hardware.</p>
       </div>
     </div>
   </section>
@@ -319,22 +298,21 @@ h1,h2,h3,p{margin:0}
   <div role="region" aria-label="Warehouse Safety Challenge simulation" data-screen-label="Simulation" style="position:fixed;inset:0;z-index:100;background:#0B1220;animation:simIn .5s cubic-bezier(.2,.7,.2,1)">
     <div ref="{{ fsStageRef }}" style="position:absolute;inset:0"></div>
     <div ref="{{ hoverRef }}" aria-hidden="true" style="position:absolute;display:none;pointer-events:none;transform:translate(14px,16px);padding:6px 10px;border-radius:8px;background:rgba(17,28,46,.88);border:1px solid rgba(132,191,255,.45);font-size:13px;font-weight:600;color:#F5F8FC;white-space:nowrap;z-index:3"></div>
-    <!-- Shared briefing + status panel (site/shared/scene-ui.js). Pointer-events stay off on the host. -->
     <div data-scene-ui-host style="position:absolute;inset:0;pointer-events:none;z-index:15"></div>
 
     <sc-if value="{{ phaseIntro }}" hint-placeholder-val="{{ true }}">
       <div style="position:absolute;inset:0;background:rgba(11,18,32,.55);display:grid;place-items:center;padding:20px;z-index:5;overflow:auto">
-        <div ref="{{ introRef }}" role="dialog" aria-modal="true" aria-labelledby="introTitle" style="width:100%;max-width:540px;padding:32px;background:rgba(17,28,46,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(182,196,214,.16);border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:fadeUp .4s ease">
+        <div ref="{{ introRef }}" role="dialog" aria-modal="true" aria-labelledby="introTitle" style="width:100%;max-width:560px;padding:32px;background:rgba(17,28,46,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(182,196,214,.16);border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:fadeUp .4s ease">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-            <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#42DDC5">Simulation</p>
+            <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#42DDC5">Immersive experience</p>
             <button type="button" onClick="{{ exitSim }}" aria-label="Exit simulation" style="width:44px;height:44px;margin:-10px -10px 0 0;border-radius:10px;border:0;background:transparent;color:#B6C4D6;font-size:22px;cursor:pointer" style-hover="background:#17263B;color:#F5F8FC">×</button>
           </div>
           <h2 id="introTitle" data-autofocus="" tabindex="-1" style="font-size:clamp(28px,4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:8px 0 14px;outline:none">Warehouse Safety Challenge</h2>
-          <p style="font-size:17px;color:#F5F8FC;text-wrap:pretty">Four hazards are hidden in this warehouse. Find each one and choose how you'd respond. You'll get a transparent score and coaching at the end.</p>
+          <p style="font-size:17px;color:#F5F8FC;text-wrap:pretty">Explore one connected warehouse from receiving to dispatch. Find the hazards in each stage and choose how you'd respond. You'll get a transparent score out of 100 and rules-based feedback at the end.</p>
           <sc-if value="{{ webglMissing }}" hint-placeholder-val="{{ false }}">
             <p role="status" style="margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(242,196,109,.12);border:1px solid rgba(242,196,109,.4);font-size:15px">3D isn't available on this device. You can complete the full exercise in 2D.</p>
           </sc-if>
-          <p style="font-size:14px;color:#B6C4D6;margin-top:14px">Illustrative scenario, not a site procedure. Not a certification, and not a claim of regulatory compliance.</p>
+          <p style="font-size:14px;color:#B6C4D6;margin-top:14px">Illustrative scenario, not a site procedure. Not a certification, and not a claim of regulatory compliance. Scene motion is animation, not live warehouse data.</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
             <button type="button" onClick="{{ introPrimary }}" style="display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:12px;border:0;background:#42DDC5;color:#0B1220;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s" style-hover="background:#6CE7D3">{{ introPrimaryLabel }}</button>
             <sc-if value="{{ showIntroSecondary }}" hint-placeholder-val="{{ true }}">
@@ -347,11 +325,8 @@ h1,h2,h3,p{margin:0}
 
     <sc-if value="{{ phasePlay }}" hint-placeholder-val="{{ false }}">
       <div style="position:absolute;left:0;right:0;top:0;padding:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10">
-        <div role="status" aria-live="polite" style="pointer-events:auto;display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;border-radius:14px;background:rgba(17,28,46,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(182,196,214,.16);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums">
-          <span style="white-space:nowrap">Hazards assessed: {{ answeredCount }} of 4</span>
-          <span aria-hidden="true" style="display:flex;gap:6px">
-            <sc-for list="{{ pips }}" as="pip" hint-placeholder-count="4"><span style="width:10px;height:10px;border-radius:50%;background:{{ pip.bg }};border:1.5px solid {{ pip.border }}"></span></sc-for>
-          </span>
+        <div role="status" aria-live="polite" style="pointer-events:auto;display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 16px;border-radius:14px;background:rgba(17,28,46,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(182,196,214,.16);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums">
+          <span style="white-space:nowrap">Hazards assessed: {{ answeredCount }} of {{ hazardCount }}</span>
         </div>
         <div style="pointer-events:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
           <button type="button" onClick="{{ openInstructions }}" style="height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(182,196,214,.16);background:rgba(17,28,46,.78);backdrop-filter:blur(16px);color:#F5F8FC;font-size:14px;font-weight:600;cursor:pointer" style-hover="border-color:#84BFFF">Instructions</button>
@@ -363,9 +338,25 @@ h1,h2,h3,p{margin:0}
           <button type="button" onClick="{{ exitSim }}" aria-label="Exit simulation" style="width:44px;height:44px;border-radius:12px;border:1px solid rgba(182,196,214,.16);background:rgba(17,28,46,.78);backdrop-filter:blur(16px);color:#F5F8FC;font-size:20px;cursor:pointer" style-hover="border-color:#84BFFF">×</button>
         </div>
       </div>
+
+      <sc-if value="{{ view3d }}" hint-placeholder-val="{{ true }}">
+      <div class="stage-dock">
+        <div class="stage-bar" style="pointer-events:auto;padding:8px;border-radius:14px;background:rgba(17,28,46,.78);backdrop-filter:blur(16px);border:1px solid rgba(182,196,214,.16)">
+          <button type="button" class="stage-chip" aria-pressed="{{ overviewPressed }}" onClick="{{ goOverview }}">Overview</button>
+          <sc-for list="{{ stageNav }}" as="st" hint-placeholder-count="6">
+            <button type="button" class="stage-chip" aria-pressed="{{ st.pressed }}" onClick="{{ st.go }}">{{ st.n }}. {{ st.short }}</button>
+          </sc-for>
+          <button type="button" class="stage-chip" onClick="{{ prevStage }}">Previous zone</button>
+          <button type="button" class="stage-chip" onClick="{{ nextStage }}">Next zone</button>
+          <button type="button" class="stage-chip" onClick="{{ toggleWalk }}">{{ walkLabel }}</button>
+          <button type="button" class="stage-chip" onClick="{{ toggleCam }}">{{ camLabel }}</button>
+        </div>
+      </div>
+      </sc-if>
+
       <sc-if value="{{ view3d }}" hint-placeholder-val="{{ true }}">
         <div style="position:absolute;left:0;right:0;bottom:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 14px;pointer-events:none;z-index:10">
-          <p style="pointer-events:auto;padding:10px 16px;border-radius:999px;background:rgba(17,28,46,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(182,196,214,.16);font-size:clamp(12px,3.6vw,14px);font-weight:600;color:#F5F8FC;text-align:center;white-space:nowrap">{{ hintLine }}</p>
+          <p style="pointer-events:auto;padding:10px 16px;border-radius:999px;background:rgba(17,28,46,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(182,196,214,.16);font-size:clamp(12px,3.6vw,14px);font-weight:600;color:#F5F8FC;text-align:center">{{ hintLine }}</p>
           <sc-if value="{{ showHint }}" hint-placeholder-val="{{ false }}">
             <button type="button" onClick="{{ useHint }}" style="pointer-events:auto;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(66,221,197,.5);background:rgba(66,221,197,.14);backdrop-filter:blur(16px);color:#F5F8FC;font-size:14px;font-weight:700;cursor:pointer;animation:fadeUp .4s ease" style-hover="background:rgba(66,221,197,.26)">Need a hint?</button>
           </sc-if>
@@ -373,44 +364,34 @@ h1,h2,h3,p{margin:0}
       </sc-if>
 
       <sc-if value="{{ view2d }}" hint-placeholder-val="{{ false }}">
-        <div data-screen-label="2D Inspector" style="position:absolute;inset:0;overflow:auto;background:#0B1220;padding:120px 16px 24px;z-index:6">
+        <div class="inspector-2d" data-screen-label="2D Inspector" style="position:absolute;inset:0;overflow:auto;background:#0B1220;z-index:6">
           <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
             <div style="flex:1 1 480px;min-width:0">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px">
-                <h2 style="font-size:20px;font-weight:800;letter-spacing:-.01em">2D Inspector</h2>
+                <h2 style="font-size:20px;font-weight:800;letter-spacing:-.01em">2D Inspector · {{ currentStageTitle }}</h2>
                 <p style="font-size:14px;color:#B6C4D6">{{ hintLine }}</p>
               </div>
+              <div class="stage-bar" style="margin-bottom:14px;padding:8px;border-radius:14px;background:#111C2E;border:1px solid #2B3D55">
+                <button type="button" class="stage-chip" aria-pressed="{{ overviewPressed }}" onClick="{{ goOverview }}">Overview</button>
+                <sc-for list="{{ stageNav }}" as="st" hint-placeholder-count="6">
+                  <button type="button" class="stage-chip" aria-pressed="{{ st.pressed }}" onClick="{{ st.go }}">{{ st.n }}. {{ st.short }}</button>
+                </sc-for>
+                <button type="button" class="stage-chip" onClick="{{ prevStage }}">Previous zone</button>
+                <button type="button" class="stage-chip" onClick="{{ nextStage }}">Next zone</button>
+                <button type="button" class="stage-chip" onClick="{{ toggleWalk }}">{{ walkLabel }}</button>
+              </div>
               <div style="position:relative;padding:26px;background:#111C2E;border:1px solid #2B3D55;border-radius:16px">
-                <svg viewBox="0 0 480 360" role="img" aria-label="Plan of the warehouse: racking along the back and right walls, a green pedestrian walkway across the middle, loading dock and emergency exit on the back wall, workbench on the left wall" style="display:block;width:100%;height:auto">
-                  <rect x="0" y="0" width="480" height="360" rx="4" fill="#17263B"></rect>
-                  <path d="M0 360 V0 H480 V360" fill="none" stroke="#B6C4D6" stroke-width="4"></path>
-                  <rect x="20" y="224" width="440" height="32" fill="#2c8a57" opacity=".9"></rect>
-                  <line x1="20" y1="224" x2="460" y2="224" stroke="#f0c419" stroke-width="1.5"></line><line x1="20" y1="256" x2="460" y2="256" stroke="#f0c419" stroke-width="1.5"></line>
-                  <g stroke="#ffffff" stroke-width="3" opacity=".7"><line x1="92" y1="256" x2="110" y2="224"></line><line x1="102" y1="256" x2="120" y2="224"></line><line x1="112" y1="256" x2="130" y2="224"></line></g>
-                  <g fill="#ffffff" opacity=".8"><path d="M52 236h8v-4l8 8-8 8v-4h-8z"></path><path d="M262 236h8v-4l8 8-8 8v-4h-8z"></path><path d="M392 236h8v-4l8 8-8 8v-4h-8z"></path></g>
-                  <g fill="#2e4b86" stroke="#e0772a" stroke-width="1.5"><rect x="20" y="70" width="168" height="20"></rect><rect x="440" y="40" width="20" height="168"></rect></g>
-                  <g stroke="#e0772a" stroke-width="1.5"><line x1="76" y1="70" x2="76" y2="90"></line><line x1="132" y1="70" x2="132" y2="90"></line><line x1="440" y1="96" x2="460" y2="96"></line><line x1="440" y1="152" x2="460" y2="152"></line></g>
-                  <g font-family="Manrope, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#B6C4D6" text-anchor="middle"><text x="48" y="106">01</text><text x="104" y="106">02</text><text x="160" y="106">03</text><text x="426" y="72">04</text><text x="426" y="128">05</text><text x="426" y="184">06</text></g>
-                  <rect x="100" y="0" width="80" height="7" fill="#6a7380"></rect><rect x="96" y="0" width="4" height="9" fill="#f2c600"></rect><rect x="180" y="0" width="4" height="9" fill="#f2c600"></rect>
-                  <text x="140" y="21" font-family="Manrope, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#B6C4D6" text-anchor="middle">DOCK</text>
-                  <g fill="#b4885a" stroke="#8f6a42"><rect x="100" y="30" width="22" height="18"></rect><rect x="126" y="26" width="22" height="18"></rect><rect x="160" y="36" width="22" height="18"></rect></g>
-                  <rect x="350" y="0" width="20" height="7" fill="#19c37d"></rect>
-                  <text x="360" y="21" font-family="Manrope, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#19c37d" text-anchor="middle">EXIT</text>
-                  <g fill="#b4885a" stroke="#8f6a42"><rect x="346" y="24" width="14" height="12"></rect><rect x="361" y="26" width="14" height="12"></rect></g>
-                  <g transform="translate(196 236)"><rect x="-11" y="-14" width="22" height="30" rx="2" fill="#f2c600" stroke="#15171a"></rect><rect x="-6" y="-30" width="3" height="16" fill="#6b7684"></rect><rect x="3" y="-30" width="3" height="16" fill="#6b7684"></rect><rect x="-5" y="2" width="10" height="7" fill="#15171a"></rect></g>
-                  <ellipse cx="340" cy="254" rx="22" ry="11" fill="#1f2b31" opacity=".9" stroke="#3b4a55"></ellipse>
-                  <rect x="10" y="268" width="14" height="44" fill="#a07a4c"></rect>
-                  <circle cx="6" cy="190" r="5" fill="#c8302c"></circle>
-                  <rect x="470" y="252" width="8" height="16" fill="#f3f5f7"></rect><rect x="473" y="256" width="2" height="8" fill="#17a35c"></rect><rect x="471" y="259" width="6" height="2" fill="#17a35c"></rect>
-                  <text x="240" y="350" font-family="Manrope, Helvetica, Arial, sans-serif" font-size="10" fill="#B6C4D6" text-anchor="middle">Open side · viewed from the yard</text>
+                <svg viewBox="0 0 480 280" role="img" aria-label="{{ planAria }}" style="display:block;width:100%;height:auto">
+                  <rect x="0" y="0" width="480" height="280" rx="4" fill="#17263B"></rect>
+                  <path d="M16 250 V24 H464 V250" fill="none" stroke="#B6C4D6" stroke-width="3"></path>
+                  <rect x="24" y="188" width="432" height="28" fill="#2c8a57" opacity=".9"></rect>
+                  <text x="240" y="40" font-family="Manrope, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#42DDC5" text-anchor="middle">{{ currentStageTitle }}</text>
+                  <text x="240" y="268" font-family="Manrope, Helvetica, Arial, sans-serif" font-size="11" fill="#B6C4D6" text-anchor="middle">Keyboard plan for this stage · connected warehouse process</text>
                 </svg>
                 <div style="position:absolute;inset:26px">
-                  <sc-for list="{{ hotspots }}" as="h" hint-placeholder-count="14">
+                  <sc-for list="{{ hotspots }}" as="h" hint-placeholder-count="6">
                     <button type="button" onClick="{{ h.open }}" aria-label="{{ h.aria }}" title="{{ h.label }}" style="position:absolute;left:{{ h.left }};top:{{ h.top }};transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0">
                       <span aria-hidden="true" style="width:30px;height:30px;border-radius:50%;background:rgba(11,18,32,.9);border:2px solid {{ h.ring }};color:#F5F8FC;font-size:12px;font-weight:800;display:grid;place-items:center;animation:{{ h.halo }}">{{ h.n }}</span>
-                      <sc-if value="{{ h.answered }}" hint-placeholder-val="{{ false }}">
-                        <span aria-hidden="true" style="position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:{{ h.badgeBg }};color:#0B1220;font-size:10px;font-weight:800;display:grid;place-items:center">{{ h.badge }}</span>
-                      </sc-if>
                     </button>
                   </sc-for>
                 </div>
@@ -419,7 +400,7 @@ h1,h2,h3,p{margin:0}
             <div style="flex:0 1 340px;min-width:min(100%,260px);background:#111C2E;border:1px solid #2B3D55;border-radius:16px;padding:16px">
               <h3 style="font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#B6C4D6;font-weight:700;margin-bottom:10px">Objects to inspect</h3>
               <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px">
-                <sc-for list="{{ hotspots }}" as="h" hint-placeholder-count="14">
+                <sc-for list="{{ hotspots }}" as="h" hint-placeholder-count="6">
                   <li><button type="button" onClick="{{ h.open }}" aria-label="{{ h.aria }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid transparent;background:transparent;color:#F5F8FC;font-size:15px;text-align:left;cursor:pointer" style-hover="background:#17263B;border-color:#2B3D55">
                     <span aria-hidden="true" style="flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid {{ h.ring }};font-size:12px;font-weight:800;display:grid;place-items:center">{{ h.n }}</span>
                     <span style="flex:1">{{ h.label }}</span>
@@ -441,6 +422,15 @@ h1,h2,h3,p{margin:0}
         </div>
         <h2 id="panelTitle" data-autofocus="" tabindex="-1" style="font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:6px 0 10px;outline:none">{{ panelTitle }}</h2>
         <p style="color:#B6C4D6;font-size:16px">{{ panelContext }}</p>
+        <sc-if value="{{ panelIsEquip }}" hint-placeholder-val="{{ false }}">
+          <dl style="margin:18px 0 0;display:grid;gap:12px">
+            <div><dt style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B6C4D6;font-weight:700">Operational purpose</dt><dd style="margin:4px 0 0">{{ panelPurpose }}</dd></div>
+            <div><dt style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B6C4D6;font-weight:700">Role in the process</dt><dd style="margin:4px 0 0">{{ panelRole }}</dd></div>
+            <div><dt style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B6C4D6;font-weight:700">Inputs</dt><dd style="margin:4px 0 0">{{ panelInputs }}</dd></div>
+            <div><dt style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B6C4D6;font-weight:700">Outputs</dt><dd style="margin:4px 0 0">{{ panelOutputs }}</dd></div>
+            <div><dt style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B6C4D6;font-weight:700">Typical safety considerations</dt><dd style="margin:4px 0 0">{{ panelSafety }}</dd></div>
+          </dl>
+        </sc-if>
         <sc-if value="{{ panelIsHazard }}" hint-placeholder-val="{{ true }}">
           <p id="panelQ" style="font-weight:700;margin:22px 0 6px">What's the best response in this situation?</p>
           <p style="color:#B6C4D6;font-size:14px;margin:0 0 12px">Choose a response, then Submit.</p>
@@ -460,32 +450,26 @@ h1,h2,h3,p{margin:0}
               <p style="display:flex;align-items:center;gap:10px;font-weight:800;color:{{ verdictColor }}"><span aria-hidden="true" style="width:24px;height:24px;border-radius:50%;background:{{ verdictColor }};color:#0B1220;display:grid;place-items:center;font-size:14px">{{ verdictGlyph }}</span>{{ verdictText }}</p>
               <p style="margin-top:10px;color:#F5F8FC">{{ panelFeedback }}</p>
             </div>
-            <button type="button" onClick="{{ closePanel }}" style="margin-top:18px;height:48px;padding:0 20px;border-radius:12px;border:1px solid #2B3D55;background:rgba(17,28,46,.6);color:#F5F8FC;font-size:16px;font-weight:600;cursor:pointer" style-hover="border-color:#84BFFF">Back to the scene</button>
           </sc-if>
         </sc-if>
-        <sc-if value="{{ panelIsDecoy }}" hint-placeholder-val="{{ false }}">
-          <div role="status" style="margin-top:22px;padding:16px;border-radius:12px;background:rgba(182,196,214,.08);border:1px solid #2B3D55">
-            <p style="display:flex;align-items:center;gap:10px;font-weight:800"><span aria-hidden="true" style="width:24px;height:24px;border-radius:50%;border:1.5px solid #B6C4D6;display:grid;place-items:center;font-size:13px">–</span>No issue found here</p>
-            <p style="margin-top:10px;color:#B6C4D6">{{ panelNote }}</p>
-          </div>
-          <button type="button" onClick="{{ closePanel }}" style="margin-top:18px;height:48px;padding:0 20px;border-radius:12px;border:1px solid #2B3D55;background:rgba(17,28,46,.6);color:#F5F8FC;font-size:16px;font-weight:600;cursor:pointer" style-hover="border-color:#84BFFF">Back to the scene</button>
-        </sc-if>
+        <button type="button" onClick="{{ closePanel }}" style="margin-top:18px;height:48px;padding:0 20px;border-radius:12px;border:1px solid #2B3D55;background:rgba(17,28,46,.6);color:#F5F8FC;font-size:16px;font-weight:600;cursor:pointer" style-hover="border-color:#84BFFF">Back to the scene</button>
       </div>
     </sc-if>
 
     <sc-if value="{{ instructions }}" hint-placeholder-val="{{ false }}">
       <div style="position:absolute;inset:0;background:rgba(11,18,32,.6);display:grid;place-items:center;padding:20px;z-index:25;overflow:auto">
-        <div ref="{{ instrRef }}" role="dialog" aria-modal="true" aria-labelledby="instrTitle" style="width:100%;max-width:520px;padding:28px;background:rgba(17,28,46,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(182,196,214,.16);border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:fadeUp .3s ease">
+        <div ref="{{ instrRef }}" role="dialog" aria-modal="true" aria-labelledby="instrTitle" style="width:100%;max-width:540px;padding:28px;background:rgba(17,28,46,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(182,196,214,.16);border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:fadeUp .3s ease">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
             <h2 id="instrTitle" data-autofocus="" tabindex="-1" style="font-size:24px;font-weight:800;letter-spacing:-.02em;outline:none">Instructions</h2>
             <button type="button" onClick="{{ closeInstructions }}" aria-label="Close" style="width:44px;height:44px;margin:-10px -10px 0 0;border-radius:10px;border:0;background:transparent;color:#B6C4D6;font-size:22px;cursor:pointer" style-hover="background:#17263B;color:#F5F8FC">×</button>
           </div>
           <ul style="margin:16px 0 0;padding:0 0 0 18px;color:#F5F8FC;display:flex;flex-direction:column;gap:8px">
-            <li>Find the four hazards and choose the best response for each. Each hazard can be answered once per attempt.</li>
-            <li><strong>3D:</strong> drag to look around, scroll or pinch to zoom, arrow keys rotate. Click or tap anything to inspect it.</li>
-            <li><strong>2D:</strong> Tab between numbered objects and press Enter to inspect. Everything is keyboard operable.</li>
-            <li>Inspecting other objects costs nothing. Hints don't change your score. Time is recorded for information only.</li>
-            <li>Finish Assessment whenever you're ready. Unanswered hazards are marked Not found.</li>
+            <li>Find the hazards in each of the six stages and choose the best response. Each hazard can be answered once per attempt.</li>
+            <li><strong>3D overview:</strong> drag to rotate, Shift-drag or right-drag to pan, scroll or pinch to zoom, arrow keys rotate. Click equipment to inspect it.</li>
+            <li><strong>First-person:</strong> WASD or arrow keys to walk, drag to look. Use Overview to return to the full warehouse.</li>
+            <li><strong>2D:</strong> choose a stage, then Tab between numbered objects and press Enter to inspect.</li>
+            <li>Guided walkthrough steps from receiving to dispatch. Illustrative animation is not live operational data.</li>
+            <li>Finish Assessment whenever you're ready. Unanswered hazards are marked Not found. The score is scaled to 100.</li>
           </ul>
           <button type="button" onClick="{{ closeInstructions }}" style="margin-top:22px;height:48px;padding:0 22px;border-radius:12px;border:0;background:#42DDC5;color:#0B1220;font-size:16px;font-weight:700;cursor:pointer" style-hover="background:#6CE7D3">Got it</button>
         </div>
@@ -503,7 +487,7 @@ h1,h2,h3,p{margin:0}
             <button type="button" onClick="{{ exitSim }}" aria-label="Exit simulation" style="width:44px;height:44px;border-radius:12px;border:1px solid #2B3D55;background:#111C2E;color:#F5F8FC;font-size:20px;cursor:pointer" style-hover="border-color:#84BFFF">×</button>
           </div>
           <sc-if value="{{ noAnswers }}" hint-placeholder-val="{{ false }}">
-            <p role="status" style="margin-top:20px;padding:14px 16px;border-radius:12px;background:rgba(132,191,255,.1);border:1px solid rgba(132,191,255,.4)">Nothing assessed yet. Explore the scene, or finish to see your progress.</p>
+            <p role="status" style="margin-top:20px;padding:14px 16px;border-radius:12px;background:rgba(132,191,255,.1);border:1px solid rgba(132,191,255,.4)">Nothing assessed yet. Explore the warehouse, or finish to see your progress.</p>
           </sc-if>
 
           <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center;background:#111C2E;border:1px solid #2B3D55;border-radius:16px;padding:28px">
@@ -521,7 +505,7 @@ h1,h2,h3,p{margin:0}
             </div>
             <div style="display:flex;flex-direction:column;gap:14px">
               <p style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;text-wrap:pretty">{{ foundLine }}</p>
-              <p style="color:#B6C4D6;text-wrap:pretty">Each hazard is worth 25 points: 15 for finding and assessing it, 10 more for choosing the best response. Time, hints and decoy inspections never change the score. The result is illustrative. It is not a certification and it does not show regulatory compliance.</p>
+              <p style="color:#B6C4D6;text-wrap:pretty">{{ scoreExplain }}</p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
                 <div style="flex:1 1 120px;padding:12px 14px;border-radius:12px;background:#0B1220;border:1px solid #2B3D55"><p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B6C4D6;font-weight:700">Time taken</p><p style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums">{{ timeStr }}</p></div>
                 <div style="flex:1 1 120px;padding:12px 14px;border-radius:12px;background:#0B1220;border:1px solid #2B3D55"><p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B6C4D6;font-weight:700">Hints used</p><p style="font-size:20px;font-weight:800;font-variant-numeric:tabular-nums">{{ hints }}</p></div>
@@ -530,15 +514,26 @@ h1,h2,h3,p{margin:0}
             </div>
           </div>
 
+          <h3 style="font-size:22px;font-weight:800;letter-spacing:-.01em;margin:40px 0 16px">Stage progress</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px">
+            <sc-for list="{{ stageProgress }}" as="sp" hint-placeholder-count="6">
+              <div style="padding:14px;border-radius:12px;background:#111C2E;border:1px solid #2B3D55">
+                <p style="font-weight:800">{{ sp.title }}</p>
+                <p style="color:#B6C4D6;font-size:14px;margin-top:6px">{{ sp.line }}</p>
+              </div>
+            </sc-for>
+          </div>
+
           <h3 style="font-size:22px;font-weight:800;letter-spacing:-.01em;margin:40px 0 16px">Hazard review</h3>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start">
             <div style="display:grid;gap:12px">
-              <sc-for list="{{ reviewCards }}" as="c" hint-placeholder-count="4">
+              <sc-for list="{{ reviewCards }}" as="c" hint-placeholder-count="6">
                 <button type="button" onClick="{{ c.focus }}" aria-pressed="{{ c.pressed }}" style="text-align:left;width:100%;padding:18px;border-radius:16px;background:#111C2E;border:1px solid {{ c.border }};color:#F5F8FC;cursor:pointer;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;gap:10px" style-hover="border-color:#84BFFF">
                   <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
                     <span style="font-size:18px;font-weight:800;letter-spacing:-.01em">{{ c.title }}</span>
                     <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:{{ c.color }}"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;background:{{ c.iconBg }};border:1.5px solid {{ c.color }};color:#0B1220;display:grid;place-items:center;font-size:13px">{{ c.icon }}</span>{{ c.status }}</span>
                   </div>
+                  <p style="font-size:14px;color:#42DDC5;font-weight:700">{{ c.stage }}</p>
                   <p style="font-size:15px"><span style="color:#B6C4D6">Your answer: </span>{{ c.chosen }}</p>
                   <p style="font-size:15px"><span style="color:#B6C4D6">Best answer: </span>{{ c.best }}</p>
                   <p style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">{{ c.pointsLine }}</p>
@@ -578,6 +573,11 @@ h1,h2,h3,p{margin:0}
                 </ul>
               </div>
             </div>
+            <ul style="margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ coachStages }}" as="cs" hint-placeholder-count="6">
+                <li style="color:#B6C4D6">{{ cs }}</li>
+              </sc-for>
+            </ul>
             <p style="margin-top:22px;padding:14px 16px;border-radius:12px;background:rgba(66,221,197,.1);border:1px solid rgba(66,221,197,.3)"><strong>Tip for your next attempt:</strong> {{ coachTip }}</p>
           </section>
 
@@ -589,7 +589,6 @@ h1,h2,h3,p{margin:0}
       </div>
     </sc-if>
 
-    <!-- Confirm before discarding the current attempt / results summary. -->
     <sc-if value="{{ confirmReset }}" hint-placeholder-val="{{ false }}">
       <div style="position:absolute;inset:0;background:rgba(11,18,32,.6);display:grid;place-items:center;padding:20px;z-index:40;overflow:auto">
         <div ref="{{ confirmRef }}" role="dialog" aria-modal="true" aria-labelledby="confirmResetTitle" style="width:100%;max-width:420px;padding:28px;background:rgba(17,28,46,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(182,196,214,.16);border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:fadeUp .3s ease">
@@ -606,14 +605,13 @@ h1,h2,h3,p{margin:0}
 </sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{}">
-// Lesson data/scoring live in content.js (window.LESSON).
 const lesson = () => window.LESSON;
 const LETTERS = ['A', 'B', 'C'];
 const TEAL = '#42DDC5', AMBER = '#F2C46D', MUTED = '#B6C4D6';
 const fmtTime = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 
 class Component extends DCLogic {
-  state = { simOpen: false, phase: 'intro', view: '3d', answers: {}, inspected: [], hints: 0, hintZone: null, startedAt: 0, finishedAt: 0, now: 0, lastActivity: 0, panel: null, picked: -1, instructions: false, webgl: true, narrow: false, reduced: false, focusId: null, displayScore: 0, settled: false, confirmReset: false };
+  state = { simOpen: false, phase: 'intro', view: '3d', answers: {}, inspected: [], hints: 0, hintZone: null, startedAt: 0, finishedAt: 0, now: 0, lastActivity: 0, panel: null, picked: -1, instructions: false, webgl: true, loading: true, narrow: false, reduced: false, focusId: null, displayScore: 0, settled: false, confirmReset: false, stage: 'overview', camMode: 'orbit', walk: false };
   heroRef = React.createRef(); pageStageRef = React.createRef(); fsStageRef = React.createRef(); miniRef = React.createRef(); panelRef = React.createRef(); introRef = React.createRef(); instrRef = React.createRef(); hoverRef = React.createRef(); confirmRef = React.createRef();
 
   componentDidMount() {
@@ -627,24 +625,25 @@ class Component extends DCLogic {
     window.addEventListener('xrwarehouse-ready', boot);
     window.addEventListener('lesson-ready', boot);
     boot();
-    this.readyTimeout = setTimeout(() => { if (!this.simView) this.setState({ webgl: false, view: '2d' }); }, 12000);
+    this.readyTimeout = setTimeout(() => { if (!this.simView) this.setState({ webgl: false, loading: false, view: '2d' }); }, 12000);
   }
-  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.readyTimeout); document.removeEventListener('keydown', this.onKey); document.body.style.overflow = ''; }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.readyTimeout); clearTimeout(this.walkTimer); document.removeEventListener('keydown', this.onKey); document.body.style.overflow = ''; }
 
   initViews() {
     const W = window.XRWarehouse; if (!W) return;
-    this.heroView = W.createView({ ariaLabel: 'Live 3D preview of the warehouse' });
+    this.heroView = W.createView({ ariaLabel: 'Live 3D preview of the complete warehouse' });
     this.simView = W.createView({ ariaLabel: 'Interactive 3D warehouse. Drag to look around, scroll to zoom, arrow keys rotate, click any object to inspect it.' });
-    if (!this.heroView || !this.simView) { this.setState({ webgl: false, view: '2d' }); return; }
+    if (!this.heroView || !this.simView) { this.setState({ webgl: false, loading: false, view: '2d' }); return; }
     clearTimeout(this.readyTimeout);
     const red = this.state.reduced; this.heroView.setReduced(red); this.simView.setReduced(red);
-    this.heroView.controls.auto = .06; this.heroView.canvas.tabIndex = -1;
+    this.heroView.controls.auto = .05; this.heroView.canvas.tabIndex = -1;
     this.simView.setPreset('hero');
     this.simView.onInspect = id => this.inspect(id, this.simView.canvas);
     this.simView.onHover = h => { const el = this.hoverRef.current; if (!el) return; if (!h) { el.style.display = 'none'; return; } el.style.display = 'block'; el.style.left = h.x + 'px'; el.style.top = h.y + 'px'; el.textContent = 'Inspect · ' + h.label; };
     this.io = new IntersectionObserver(es => { es.forEach(e => { if (e.target === this.heroRef.current) this.heroVis = e.isIntersecting; if (e.target === this.pageStageRef.current) this.pageVis = e.isIntersecting; }); this.syncViews(); }, { threshold: .05 });
     if (this.heroRef.current) { this.heroView.mount(this.heroRef.current); this.io.observe(this.heroRef.current); }
-    if (this.pageStageRef.current) this.io.observe(this.pageStageRef.current);
+    if (this.pageStageRef.current) { this.simView.mount(this.pageStageRef.current); this.io.observe(this.pageStageRef.current); }
+    this.setState({ loading: false });
     this.syncViews();
   }
   syncViews() {
@@ -657,13 +656,12 @@ class Component extends DCLogic {
     else if (s.simOpen && (s.phase === 'intro' || s.view === '3d')) host = this.fsStageRef.current;
     if (host && v.canvas.parentElement !== host) v.mount(host);
     v.controls.enabled = s.simOpen && s.phase !== 'intro';
-    v.controls.auto = (!s.simOpen || s.phase === 'intro') ? .05 : 0;
+    v.controls.auto = (!s.simOpen || s.phase === 'intro') ? .04 : 0;
   }
   componentDidUpdate() { this.syncAll(); }
   setState(u, cb) { super.setState(u, cb); this.after(() => this.syncAll()); }
   syncAll() { this.syncViews(); document.body.style.overflow = this.state.simOpen ? 'hidden' : ''; this.syncSceneUi(); }
 
-  // Shared scene UI (briefing dialog + status panel). Defined in site/shared/scene-ui.js.
   ensureSceneUi() {
     if (this.sceneUi) return;
     if (typeof window.createSceneUi !== 'function') {
@@ -685,18 +683,19 @@ class Component extends DCLogic {
     }
     const host = document.querySelector('[data-screen-label="Simulation"] [data-scene-ui-host]');
     if (!host) return;
+    const n = lesson().hazards.length;
     this.sceneUi = window.createSceneUi({
       host,
       lessonId: 'xr-skilllab',
       accent: '#42DDC5',
-      siteName: 'A fictional warehouse floor for practice only. Nothing here is a real site, a site procedure, or a certified assessment.',
-      objective: 'Find four hazards in the scene and choose the best response for each. Inspecting other objects is free and does not change your score. Finish when you are ready — you do not need to find every hazard first.',
+      siteName: 'A fictional warehouse floor for practice only. Nothing here is a real site, a site procedure, a certified assessment, or a live digital twin.',
+      objective: `Explore all six stages and find the ${n} hazards. Inspecting other objects is free and does not change your score. Finish when you are ready.`,
       controls: {
-        mouse: 'Drag to look around, scroll to zoom, click any object to inspect it.',
+        mouse: 'Drag to rotate, Shift-drag or right-drag to pan, scroll to zoom, click any object to inspect it.',
         touch: 'Drag to look, pinch to zoom, tap any object to inspect it.',
-        keyboard: 'Arrow keys rotate the 3D view. In 2D, Tab between numbered objects and press Enter to inspect.',
+        keyboard: 'Arrow keys rotate the overview. In first-person, WASD walks. In 2D, Tab between numbered objects and press Enter.',
       },
-      howToFinish: 'Press Finish Assessment in the top bar whenever you are ready. Unanswered hazards are marked Not found. Reset asks for confirmation before clearing your attempt. Open ? any time to reread this briefing.',
+      howToFinish: 'Press Finish Assessment in the top bar whenever you are ready. Unanswered hazards are marked Not found. Reset asks for confirmation before clearing your attempt.',
       focusAfterBriefing: () => {
         if (this.state.view === '3d' && this.state.webgl && this.simView) this.simView.canvas.focus();
         else this.focus2D();
@@ -717,14 +716,14 @@ class Component extends DCLogic {
     const actions = [];
     if (eq) actions.push('Review this object');
     else actions.push(s.view === '3d' && s.webgl ? 'Click or tap an object to inspect it' : 'Select a numbered object in the 2D list');
-    actions.push('Open ? for the briefing again');
+    actions.push('Use the stage chips to move between zones');
     actions.push('Finish Assessment when you are ready');
     this.sceneUi.updateStatus({
       progressText: `${found} of ${total} reviewed`,
       selected,
       actions,
-      inspection: eq ? { name: eq.name, purpose: eq.purpose, relevance: eq.relevance } : null,
-      onCloseInspection: eq ? () => this.closePanel() : null,
+      inspection: null,
+      onCloseInspection: null,
     });
   }
   after(fn) { requestAnimationFrame(() => requestAnimationFrame(fn)); }
@@ -736,14 +735,13 @@ class Component extends DCLogic {
     if (!s.simOpen) return null;
     if (s.confirmReset) return this.confirmRef.current;
     if (s.instructions) return this.instrRef.current;
-    if (s.panel && lesson().hazards.some(h => h.id === s.panel)) return this.panelRef.current;
+    if (s.panel) return this.panelRef.current;
     if (s.phase === 'intro') return this.introRef.current;
     return null;
   }
   trapKey(e) {
     const s = this.state;
     if (e.key === 'Escape' && s.simOpen && s.confirmReset) { e.preventDefault(); this.cancelReset(); return; }
-    if (e.key === 'Escape' && s.simOpen && s.panel && !lesson().hazards.some(h => h.id === s.panel) && !s.instructions) { e.preventDefault(); this.closePanel(); return; }
     const d = this.activeDialog(); if (!d) return;
     if (e.key === 'Escape') { e.preventDefault(); if (s.instructions) this.closeInstructions(); else if (s.panel) this.closePanel(); else this.exitSim(); return; }
     if (e.key !== 'Tab') return;
@@ -752,19 +750,47 @@ class Component extends DCLogic {
     if (e.shiftKey && (document.activeElement === first || document.activeElement === d)) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
-  glideIn() { const v = this.simView; if (!v) return; v.setPreset('establishing'); v.preset('inspection', 2600).then(() => { if (this.state.phase === 'play' && this.state.view === '3d') v.canvas.focus(); }); }
+  glideIn() { const v = this.simView; if (!v) return; const stage = this.state.stage; v.setMode('orbit'); if (stage && stage !== 'overview') v.goToStage(stage, 1800).then(() => { if (this.state.phase === 'play' && this.state.view === '3d') v.canvas.focus(); }); else { v.setPreset('establishing'); v.preset('overview', 2200).then(() => { if (this.state.phase === 'play' && this.state.view === '3d') v.canvas.focus(); }); } }
   animateGauge() {
     cancelAnimationFrame(this.raf); const score = this.score(); const dur = this.state.reduced ? 0 : 1700; const start = performance.now();
     const step = t => { const p = dur ? Math.min(1, (t - start) / dur) : 1; const e = 1 - Math.pow(1 - p, 3); this.setState({ displayScore: Math.round(score * e) }); if (p < 1) this.raf = requestAnimationFrame(step); else this.setState({ settled: true }); };
     this.raf = requestAnimationFrame(step);
   }
   score() { return lesson().score(this.state.answers); }
+  applyStage(id) {
+    this.setState({ stage: id, panel: null });
+    if (this.simView && this.state.view === '3d') this.simView.goToStage(id, this.state.reduced ? 0 : 1400);
+  }
+  goOverview = () => { this.stopWalk(); this.setState({ camMode: 'orbit' }); if (this.simView) this.simView.setMode('orbit'); this.applyStage('overview'); };
+  selectStage(id) { this.stopWalk(); this.applyStage(id); }
+  prevStage = () => { const stages = lesson().stages; const i = stages.findIndex(s => s.id === this.state.stage); const next = i <= 0 ? 'overview' : stages[i - 1].id; this.selectStage(next); };
+  nextStage = () => { const stages = lesson().stages; const i = stages.findIndex(s => s.id === this.state.stage); const next = i < 0 ? stages[0].id : (stages[i + 1] ? stages[i + 1].id : 'overview'); this.selectStage(next); };
+  stopWalk() { this.walkOn = false; clearTimeout(this.walkTimer); if (this.state.walk) this.setState({ walk: false }); }
+  toggleWalk = () => {
+    if (this.state.walk) { this.stopWalk(); return; }
+    this.walkOn = true; this.setState({ walk: true, stage: 'receiving' });
+    const step = (i) => {
+      if (!this.walkOn) return;
+      const stages = lesson().stages;
+      if (i >= stages.length) { this.stopWalk(); this.setState({ camMode: 'orbit' }); if (this.simView) this.simView.setMode('orbit'); this.applyStage('overview'); return; }
+      this.applyStage(stages[i].id);
+      this.walkTimer = setTimeout(() => step(i + 1), this.state.reduced ? 900 : 3200);
+    };
+    step(0);
+  };
+  toggleCam = () => {
+    const to = this.state.camMode === 'orbit' ? 'first' : 'orbit';
+    this.setState({ camMode: to });
+    if (this.simView) this.simView.setMode(to);
+  };
 
   openSim = e => { this.lastLaunch = e && e.currentTarget; const s = this.state; this.setState({ simOpen: true }); this.after(() => { if (this.simView && s.phase === 'intro') this.simView.setPreset('hero'); if (s.phase === 'intro') this.focusInto(this.introRef); else if (s.phase === 'play' && s.view === '3d' && this.simView) this.simView.canvas.focus(); else if (s.phase === 'play') this.focus2D(); }); };
-  exitSim = () => { this.setState({ simOpen: false, panel: null, instructions: false }); this.after(() => { this.syncSceneUi(); if (this.lastLaunch && this.lastLaunch.isConnected) this.lastLaunch.focus(); }); };
+  openSimAt = (stageId, e) => { this.pendingStage = stageId; this.openSim(e); };
+  exitSim = () => { this.stopWalk(); this.setState({ simOpen: false, panel: null, instructions: false }); this.after(() => { this.syncSceneUi(); if (this.lastLaunch && this.lastLaunch.isConnected) this.lastLaunch.focus(); }); };
   begin(view) {
     const now = Date.now();
-    this.setState({ phase: 'play', view, startedAt: now, now, lastActivity: now, finishedAt: 0, hintZone: null });
+    const stage = this.pendingStage || (view === '2d' ? 'receiving' : 'overview'); this.pendingStage = null;
+    this.setState({ phase: 'play', view, startedAt: now, now, lastActivity: now, finishedAt: 0, hintZone: null, stage });
     this.after(() => {
       this.ensureSceneUi();
       this.syncSceneUi();
@@ -773,7 +799,7 @@ class Component extends DCLogic {
       else this.focus2D();
     });
   }
-  switchView = () => { if (!this.state.webgl) return; const to = this.state.view === '3d' ? '2d' : '3d'; this.setState({ view: to, panel: null }); if (to === '3d') this.after(() => { if (this.simView) this.simView.preset('inspection', 900).then(() => this.simView.canvas.focus()); }); else this.focus2D(); };
+  switchView = () => { if (!this.state.webgl) return; const to = this.state.view === '3d' ? '2d' : '3d'; this.setState({ view: to, panel: null }); if (to === '3d') this.after(() => { if (this.simView) this.simView.goToStage(this.state.stage, 900).then(() => this.simView.canvas.focus()); }); else this.focus2D(); };
   askReset = e => {
     const s = this.state;
     const hasProgress = s.phase === 'results' || Object.keys(s.answers).length > 0 || s.inspected.length > 0;
@@ -784,8 +810,8 @@ class Component extends DCLogic {
   };
   cancelReset = () => { this.setState({ confirmReset: false }); this.after(() => this.returnFocus()); };
   confirmResetRun = () => { this.setState({ confirmReset: false }); this.resetRun(); };
-  resetRun = () => { if (this.simView) this.simView.clearBadges(); const now = Date.now(); clearTimeout(this.hintTimer); const wasResults = this.state.phase === 'results'; this.setState({ answers: {}, inspected: [], hints: 0, hintZone: null, startedAt: now, finishedAt: 0, now, lastActivity: now, panel: null, picked: -1, focusId: null, displayScore: 0, settled: false, phase: 'play', confirmReset: false }); this.after(() => { this.syncSceneUi(); if (wasResults) { if (this.state.view === '3d' && this.state.webgl) this.glideIn(); else this.focus2D(); } }); };
-  finish = () => { this.setState({ phase: 'results', finishedAt: Date.now(), panel: null, instructions: false, focusId: null, displayScore: 0, settled: false, confirmReset: false }); this.after(() => { this.syncSceneUi(); this.animateGauge(); if (this.simView) { this.simView.focus(null); this.simView.preset('inspection', 1200); } const h = document.querySelector('[data-screen-label="Results"] [data-autofocus]'); if (h) h.focus(); }); };
+  resetRun = () => { if (this.simView) this.simView.clearBadges(); const now = Date.now(); clearTimeout(this.hintTimer); this.stopWalk(); const wasResults = this.state.phase === 'results'; this.setState({ answers: {}, inspected: [], hints: 0, hintZone: null, startedAt: now, finishedAt: 0, now, lastActivity: now, panel: null, picked: -1, focusId: null, displayScore: 0, settled: false, phase: 'play', confirmReset: false, stage: 'overview', camMode: 'orbit' }); this.after(() => { this.syncSceneUi(); if (this.simView) this.simView.setMode('orbit'); if (wasResults) { if (this.state.view === '3d' && this.state.webgl) this.glideIn(); else this.focus2D(); } }); };
+  finish = () => { this.stopWalk(); this.setState({ phase: 'results', finishedAt: Date.now(), panel: null, instructions: false, focusId: null, displayScore: 0, settled: false, confirmReset: false }); this.after(() => { this.syncSceneUi(); this.animateGauge(); if (this.simView) { this.simView.setMode('orbit'); this.simView.focus(null); this.simView.preset('overview', 1200); } const h = document.querySelector('[data-screen-label="Results"] [data-autofocus]'); if (h) h.focus(); }); };
   openInstructions = e => { this.lastTrigger = e.currentTarget; this.setState({ instructions: true }); this.focusInto(this.instrRef); };
   closeInstructions = () => { this.setState({ instructions: false }); this.after(() => this.returnFocus()); };
   closePanel = () => {
@@ -803,13 +829,10 @@ class Component extends DCLogic {
   inspect(id, trigger) {
     if (this.state.phase !== 'play') return;
     this.lastTrigger = trigger || document.activeElement;
+    const hz = lesson().hazards.find(h => h.id === id);
+    if (hz && hz.stage) this.setState({ stage: hz.stage });
     this.setState(s => ({ panel: id, picked: -1, inspected: s.inspected.includes(id) ? s.inspected : [...s.inspected, id] }));
-    const isHazard = lesson().hazards.some(h => h.id === id);
-    this.after(() => {
-      this.syncSceneUi();
-      if (isHazard) this.focusInto(this.panelRef);
-      else this.sceneUi?.focusInspectionClose?.();
-    });
+    this.after(() => { this.syncSceneUi(); this.focusInto(this.panelRef); });
   }
   submit = () => {
     const { panel, picked, answers } = this.state; const h = lesson().hazards.find(x => x.id === panel); if (!h || picked < 0 || answers[panel] != null) return;
@@ -818,50 +841,52 @@ class Component extends DCLogic {
   };
   useHint = () => {
     const h = lesson().hazards.find(x => this.state.answers[x.id] == null); if (!h) return; const now = Date.now();
-    this.setState(s => ({ hints: s.hints + 1, lastActivity: now, now, hintZone: h.id }));
-    if (this.state.view === '3d' && this.simView) this.simView.pulseZone(h.id);
+    this.setState(s => ({ hints: s.hints + 1, lastActivity: now, now, hintZone: h.id, stage: h.stage }));
+    if (this.state.view === '3d' && this.simView) { this.simView.goToStage(h.stage, 900); this.simView.pulseZone(h.id); }
     clearTimeout(this.hintTimer); this.hintTimer = setTimeout(() => this.setState({ hintZone: null }), 4500);
   };
-  focusHazard(id) { this.setState({ focusId: id }); if (this.simView) { this.simView.focus(id); this.simView.preset(id, 1800); } }
+  focusHazard(id) { const h = lesson().hazards.find(x => x.id === id); this.setState({ focusId: id, stage: h ? h.stage : this.state.stage }); if (this.simView) { this.simView.focus(id); this.simView.preset(id, 1800); } }
   heroMove = e => { if (!this.heroView) return; const r = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; this.heroView.controls.parGoal = { x: -x * .14, y: y * .09 }; };
   heroLeave = () => { if (this.heroView) this.heroView.controls.parGoal = { x: 0, y: 0 }; };
 
   renderVals() {
     const s = this.state, a = s.answers;
-    const found = lesson().hazards.filter(h => a[h.id] != null).length;
-    const correct = lesson().hazards.filter(h => a[h.id] != null && h.options[a[h.id]].ok).length;
-    const score = lesson().score(a);
+    const L = lesson();
+    const found = L.hazards.filter(h => a[h.id] != null).length;
+    const correct = L.hazards.filter(h => a[h.id] != null && h.options[a[h.id]].ok).length;
+    const score = L.score(a);
+    const n = L.hazards.length;
     const scoreLabel = found === 0 ? 'Nothing assessed yet' : score >= 85 ? 'Sharp eye' : score >= 60 ? 'Solid start' : 'Keep practising';
-    const pips = lesson().hazards.map(h => { const v = a[h.id]; return v == null ? { bg: 'transparent', border: MUTED } : { bg: h.options[v].ok ? TEAL : AMBER, border: 'transparent' }; });
     const nowMs = s.finishedAt || s.now || Date.now();
     const timeStr = s.startedAt ? fmtTime(nowMs - s.startedAt) : '00:00';
-    const unfound = lesson().hazards.filter(h => a[h.id] == null).length;
+    const unfound = L.hazards.filter(h => a[h.id] == null).length;
     const showHint = s.phase === 'play' && unfound > 0 && s.lastActivity > 0 && (s.now - s.lastActivity) > 45000;
     const webgl = s.webgl;
     const view3d = s.view === '3d' && webgl, view2d = !view3d;
-    const hz = lesson().hazards.find(h => h.id === s.panel);
-    const eq = s.panel && lesson().equipment ? lesson().equipment[s.panel] : null;
+    const hz = L.hazards.find(h => h.id === s.panel);
+    const eq = s.panel && L.equipment ? L.equipment[s.panel] : null;
     const answered = hz ? a[hz.id] : null; const panelAnswered = hz && answered != null;
     const panelOptions = hz ? hz.options.map((o, i) => { const chosen = panelAnswered ? answered === i : s.picked === i; return { letter: LETTERS[i], text: o.text, checked: chosen ? 'true' : 'false', disabled: !!panelAnswered, border: chosen ? (panelAnswered ? (o.ok ? TEAL : AMBER) : '#84BFFF') : '#2B3D55', bg: chosen ? 'rgba(132,191,255,.1)' : 'rgba(11,18,32,.5)', select: () => { if (!panelAnswered && this.state.answers[hz.id] == null) this.setState({ picked: i }); } }; }) : [];
     const chosenOpt = panelAnswered ? hz.options[answered] : null;
-    const hotspots = lesson().hotspots.map((h, i) => {
-      const isH = lesson().hazards.some(x => x.id === h.id);
+    const stageId = s.stage === 'overview' ? (L.stages[0] && L.stages[0].id) : s.stage;
+    const stageHotspots = view2d ? L.hotspots.filter(h => h.stage === (s.stage === 'overview' ? L.stages[0].id : s.stage)) : L.hotspots;
+    const hotspots = stageHotspots.map((h, i) => {
+      const isH = L.hazards.some(x => x.id === h.id);
       const v = isH ? a[h.id] : null;
-      const ok = v != null && lesson().hazards.find(x => x.id === h.id).options[v].ok;
+      const ok = v != null && L.hazards.find(x => x.id === h.id).options[v].ok;
       const insp = s.inspected.includes(h.id);
-      const label = (lesson().equipment && lesson().equipment[h.id]?.name) || h.label;
+      const label = (L.equipment && L.equipment[h.id]?.name) || h.label;
       const status = v != null ? (ok ? 'Correct' : 'Review') : insp ? 'Inspected' : '';
       return {
         ...h, label, n: i + 1, left: h.l + '%', top: h.t + '%',
         aria: `${i + 1}. ${label}${v != null ? (ok ? ', assessed: matches guidance' : ', assessed: review') : insp ? ', inspected' : ''}`,
         ring: v != null ? (ok ? TEAL : AMBER) : insp ? MUTED : '#84BFFF',
-        answered: v != null, badge: ok ? '✓' : '✕', badgeBg: ok ? TEAL : AMBER,
         status, statusColor: v != null ? (ok ? TEAL : AMBER) : MUTED,
         halo: s.hintZone === h.id ? 'halo 1.4s ease-in-out 3' : 'none',
         open: e => this.inspect(h.id, e.currentTarget),
       };
     });
-    const reviewCards = lesson().hazards.map(h => {
+    const reviewCards = L.hazards.map(h => {
       const v = a[h.id];
       const best = h.options.find(o => o.ok);
       const bi = h.options.indexOf(best);
@@ -870,12 +895,13 @@ class Component extends DCLogic {
       const color = status === 'Correct' ? TEAL : status === 'Review' ? AMBER : MUTED;
       const findPts = v == null ? 0 : 15;
       const respPts = ok ? 10 : 0;
-      const pointsLine = v == null ? 'Points: 0 + 0 = 0 (Not found)' : `Points: ${findPts} + ${respPts} = ${findPts + respPts}`;
+      const stage = L.stages.find(st => st.id === h.stage);
+      const pointsLine = v == null ? 'Raw points: 0 + 0 = 0 (Not found)' : `Raw points: ${findPts} + ${respPts} = ${findPts + respPts}`;
       const nextStep = v == null
-        ? `Find "${h.title}" on a retry and choose a response before you finish.`
+        ? `Find "${h.title}" in ${stage ? stage.title : 'the warehouse'} on a retry and choose a response before you finish.`
         : ok ? '' : `On a retry, prefer: ${best.text}`;
       return {
-        title: h.title, status, color,
+        title: h.title, status, color, stage: stage ? stage.title : '',
         icon: status === 'Correct' ? '✓' : status === 'Review' ? '!' : '–',
         iconBg: status === 'Not found' ? 'transparent' : color,
         chosen: v == null ? 'Not found' : `${LETTERS[v]}. ${h.options[v].text}`,
@@ -888,11 +914,11 @@ class Component extends DCLogic {
         focus: () => this.focusHazard(h.id),
       };
     });
-    const correctH = lesson().hazards.filter(h => a[h.id] != null && h.options[a[h.id]].ok);
-    const needWork = lesson().hazards.filter(h => a[h.id] == null || !h.options[a[h.id]].ok);
-    const coachSummary = found === 0 ? "You finished without assessing any hazards, so there's nothing to score yet — treat this run as a baseline." : `You found ${found} of 4 hazards and chose the best response for ${correct} of them${found === 4 && correct === 4 ? ' — a complete sweep.' : '.'}`;
-    const coachWell = correctH.length ? `You handled "${correctH[0].title}" well. ${correctH[0].options.find(o => o.ok).fb}` : "No best responses this time. That's common on a first attempt; the scene rewards a slow, deliberate scan rather than speed.";
-    const coachNext = needWork.length ? needWork.map(h => {
+    const correctH = L.hazards.filter(h => a[h.id] != null && h.options[a[h.id]].ok);
+    const needWork = L.hazards.filter(h => a[h.id] == null || !h.options[a[h.id]].ok);
+    const coachSummary = found === 0 ? "You finished without assessing any hazards, so there's nothing to score yet — treat this run as a baseline." : `You found ${found} of ${n} hazards and chose the best response for ${correct} of them${found === n && correct === n ? ' — a complete sweep.' : '.'}`;
+    const coachWell = correctH.length ? `You handled "${correctH[0].title}" well. ${correctH[0].options.find(o => o.ok).fb}` : "No best responses this time. That's common on a first attempt; the warehouse rewards a slow, deliberate scan of each stage.";
+    const coachNext = needWork.length ? needWork.slice(0, 6).map(h => {
       const best = h.options.find(o => o.ok);
       const missed = a[h.id] == null;
       return {
@@ -901,24 +927,38 @@ class Component extends DCLogic {
           ? `Not found this run. Next practice step: locate it in the scene and assess it before you finish.`
           : `Next practice step: ${best.text}`,
       };
-    }) : [{ title: 'Nothing outstanding.', text: 'Next time, aim to find all four with fewer decoy inspections.' }];
+    }) : [{ title: 'Nothing outstanding.', text: 'Next time, aim to find every stage hazard with fewer decoy inspections.' }];
     const ids = needWork.map(h => h.id);
-    const coachTip = lesson().tip(ids);
-    const inspTotal = s.inspected.length;
-    const focusH = lesson().hazards.find(h => h.id === s.focusId);
+    const coachTip = L.tip(ids);
     const intro3D = webgl && !s.narrow;
+    const currentStage = L.stages.find(st => st.id === (s.stage === 'overview' ? L.stages[0].id : s.stage)) || L.stages[0];
+    const stageCards = L.stages.map(st => ({ ...st, enter: e => this.openSimAt(st.id, e) }));
+    const stageNav = L.stages.map(st => ({ ...st, pressed: s.stage === st.id ? 'true' : 'false', go: () => this.selectStage(st.id) }));
+    const stageProgress = L.stages.map(st => {
+      const list = L.hazards.filter(h => h.stage === st.id);
+      const done = list.filter(h => a[h.id] != null).length;
+      return { title: st.title, line: `${done} of ${list.length} hazards assessed` };
+    });
+    const coachStages = L.stages.map(st => L.coachForStage(st.id, a));
     return {
       openSim: this.openSim, exitSim: this.exitSim, switchView: this.switchView, askReset: this.askReset, cancelReset: this.cancelReset, confirmResetRun: this.confirmResetRun, finish: this.finish, openInstructions: this.openInstructions, closeInstructions: this.closeInstructions, closePanel: this.closePanel, submit: this.submit, useHint: this.useHint, heroMove: this.heroMove, heroLeave: this.heroLeave,
+      goOverview: this.goOverview, prevStage: this.prevStage, nextStage: this.nextStage, toggleWalk: this.toggleWalk, toggleCam: this.toggleCam,
       heroRef: this.heroRef, pageStageRef: this.pageStageRef, fsStageRef: this.fsStageRef, miniRef: this.miniRef, panelRef: this.panelRef, introRef: this.introRef, instrRef: this.instrRef, hoverRef: this.hoverRef, confirmRef: this.confirmRef,
-      simOpen: s.simOpen, phaseIntro: s.phase === 'intro', phasePlay: s.phase === 'play', phaseResults: s.phase === 'results', confirmReset: s.confirmReset, webglMissing: !webgl, view3d, view2d, canSwitch: webgl, switchLabel: s.view === '3d' ? 'Switch to 2D' : 'Switch to 3D',
+      simOpen: s.simOpen, phaseIntro: s.phase === 'intro', phasePlay: s.phase === 'play', phaseResults: s.phase === 'results', confirmReset: s.confirmReset, webglMissing: !webgl && !s.loading, sceneLoading: s.loading && webgl, view3d, view2d, canSwitch: webgl, switchLabel: s.view === '3d' ? 'Switch to 2D' : 'Switch to 3D',
       introPrimaryLabel: intro3D ? 'Begin in 3D' : 'Begin in 2D', introPrimary: () => this.begin(intro3D ? '3d' : '2d'), showIntroSecondary: webgl, introSecondaryLabel: intro3D ? 'Use 2D Inspector' : 'Try 3D', introSecondary: () => this.begin(intro3D ? '2d' : '3d'),
-      answeredCount: found, pips, showHint, hintLine: view3d ? 'Look around and select anything that looks unsafe.' : 'Select any numbered object to inspect it. Tab moves between objects.',
-      hotspots, instructions: s.instructions,
-      panelOpen: !!hz, panelEyebrow: 'Inspect', panelTitle: eq ? eq.name : (hz ? hz.title : ''), panelContext: hz ? hz.context : '', panelIsHazard: !!hz, panelIsDecoy: false, panelOptions, panelUnanswered: !!hz && !panelAnswered, panelAnswered: !!panelAnswered, submitDisabled: s.picked < 0, submitOpacity: s.picked < 0 ? .55 : 1,
-      verdictText: chosenOpt ? (chosenOpt.ok ? 'Matches the scenario guidance' : 'Review this response') : '', verdictGlyph: chosenOpt && chosenOpt.ok ? '✓' : '!', verdictColor: chosenOpt && chosenOpt.ok ? TEAL : AMBER, verdictBg: chosenOpt && chosenOpt.ok ? 'rgba(66,221,197,.1)' : 'rgba(242,196,109,.1)', verdictBorder: chosenOpt && chosenOpt.ok ? 'rgba(66,221,197,.4)' : 'rgba(242,196,109,.45)', panelFeedback: chosenOpt ? chosenOpt.fb : '', panelNote: '',
+      answeredCount: found, hazardCount: n, showHint, hintLine: view3d ? (s.camMode === 'first' ? 'Walk with WASD. Drag to look. Click equipment to inspect it.' : 'Rotate, pan and zoom. Select a stage, then inspect equipment.') : 'Select any numbered object to inspect it. Tab moves between objects.',
+      hotspots, instructions: s.instructions, stageCards, stageNav, stageProgress, coachStages,
+      overviewPressed: s.stage === 'overview' ? 'true' : 'false',
+      walkLabel: s.walk ? 'Stop walkthrough' : 'Guided walkthrough',
+      camLabel: s.camMode === 'first' ? 'Overview camera' : 'First-person',
+      currentStageTitle: currentStage.title, planAria: `Plan of the ${currentStage.title} stage`,
+      panelOpen: !!s.panel, panelEyebrow: hz ? 'Safety decision' : 'Equipment', panelTitle: eq ? eq.name : (hz ? hz.title : ''), panelContext: hz ? hz.context : (eq ? eq.relevance : ''),
+      panelIsHazard: !!hz, panelIsEquip: !!eq, panelPurpose: eq ? eq.purpose : '', panelRole: eq ? eq.role : '', panelInputs: eq ? eq.inputs : '', panelOutputs: eq ? eq.outputs : '', panelSafety: eq ? eq.safety : '',
+      panelOptions, panelUnanswered: !!hz && !panelAnswered, panelAnswered: !!panelAnswered, submitDisabled: s.picked < 0, submitOpacity: s.picked < 0 ? .55 : 1,
+      verdictText: chosenOpt ? (chosenOpt.ok ? 'Matches the scenario guidance' : 'Review this response') : '', verdictGlyph: chosenOpt && chosenOpt.ok ? '✓' : '!', verdictColor: chosenOpt && chosenOpt.ok ? TEAL : AMBER, verdictBg: chosenOpt && chosenOpt.ok ? 'rgba(66,221,197,.1)' : 'rgba(242,196,109,.1)', verdictBorder: chosenOpt && chosenOpt.ok ? 'rgba(66,221,197,.4)' : 'rgba(242,196,109,.45)', panelFeedback: chosenOpt ? chosenOpt.fb : '',
       scoreLabel, noAnswers: found === 0, displayScoreText: String(s.displayScore), gaugeOffset: 527.8 * (1 - s.displayScore / 100), gaugeFilter: s.settled ? 'drop-shadow(0 0 18px rgba(66,221,197,.55))' : 'none', gaugeAria: `Score ${score} out of 100`,
-      foundLine: `${found} of 4 hazards found · ${correct} of 4 best responses`, timeStr, hints: s.hints, accuracy: inspTotal ? Math.round(found / inspTotal * 100) + '%' : '—', accuracyNote: inspTotal ? `${found} hazard${found === 1 ? '' : 's'} in ${inspTotal} object${inspTotal === 1 ? '' : 's'} inspected` : 'No objects inspected',
-      reviewCards, miniCaption: focusH ? `Viewing: ${focusH.title}` : 'Select a hazard card to fly the camera to it.', coachSummary, coachWell, coachNext, coachTip,
+      foundLine: `${found} of ${n} hazards found · ${correct} of ${n} best responses`, timeStr, hints: s.hints, accuracy: s.inspected.length ? Math.round(found / s.inspected.length * 100) + '%' : '—', accuracyNote: s.inspected.length ? `${found} hazard${found === 1 ? '' : 's'} in ${s.inspected.length} object${s.inspected.length === 1 ? '' : 's'} inspected` : 'No objects inspected',
+      reviewCards, miniCaption: s.focusId ? `Viewing: ${(L.hazards.find(h => h.id === s.focusId) || {}).title || ''}` : 'Select a hazard card to fly the camera to it.', coachSummary, coachWell, coachNext, coachTip, scoreExplain: L.scoreExplain(),
     };
   }
 }

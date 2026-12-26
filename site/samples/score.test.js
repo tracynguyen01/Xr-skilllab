@@ -8,11 +8,10 @@ const lessons = [
   ['oil-gas', oil],
   ['mining', mining],
   ['chemical-processing', chemical],
-  ['warehouse', warehouse],
 ]
 
-// Warehouse before-extraction baselines (Task 8A): empty 0, all-correct 100,
-// all-wrong 60, mixed (2 right + 2 wrong) 80. Shared cases below must match.
+// Oil & Gas, Mining, and Chemical processing keep the four-hazard 15 + 10 scale.
+// Warehouse scoring is covered separately because it spans six stages.
 
 describe.each(lessons)('%s scoring', (name, lesson) => {
   it('has four hazards and does not score decoys', () => {
@@ -59,24 +58,62 @@ describe.each(lessons)('%s scoring', (name, lesson) => {
   })
 })
 
-describe('warehouse scoring baselines (pre-extraction)', () => {
-  it('matches the recorded answer-set scores', () => {
-    const right = {}
-    const wrong = {}
+describe('warehouse six-stage scoring', () => {
+  it('covers six stages with two hazards each and does not score decoys', () => {
+    expect(warehouse.stages).toHaveLength(6)
+    expect(warehouse.stages.map((stage) => stage.id)).toEqual([
+      'receiving',
+      'inspection',
+      'storage',
+      'picking',
+      'packing',
+      'dispatch',
+    ])
+    expect(warehouse.hazards).toHaveLength(12)
+    const ids = new Set(warehouse.hazards.map((hazard) => hazard.id))
+    expect(ids.size).toBe(12)
+    for (const stage of warehouse.stages) {
+      expect(warehouse.hazards.filter((hazard) => hazard.stage === stage.id)).toHaveLength(2)
+    }
+    for (const id of Object.keys(warehouse.decoys)) expect(ids.has(id)).toBe(false)
     for (const hazard of warehouse.hazards) {
-      right[hazard.id] = hazard.options.findIndex((option) => option.ok)
-      wrong[hazard.id] = hazard.options.findIndex((option) => !option.ok)
+      expect(hazard.options.filter((option) => option.ok)).toHaveLength(1)
     }
-    // Mixed: first two correct, last two wrong → 4×15 + 2×10 = 80
-    const mixed = {
-      exit: right.exit,
-      spill: right.spill,
-      rack: wrong.rack,
-      forklift: wrong.forklift,
-    }
+  })
+
+  it('scales 15 + 10 raw points to a score out of 100', () => {
     expect(warehouse.score({})).toBe(0)
-    expect(warehouse.score(right)).toBe(100)
+    const wrong = {}
+    const right = {}
+    for (const hazard of warehouse.hazards) {
+      wrong[hazard.id] = hazard.options.findIndex((option) => !option.ok)
+      right[hazard.id] = hazard.options.findIndex((option) => option.ok)
+    }
     expect(warehouse.score(wrong)).toBe(60)
-    expect(warehouse.score(mixed)).toBe(80)
+    expect(warehouse.score(right)).toBe(100)
+    const one = { [warehouse.hazards[0].id]: right[warehouse.hazards[0].id] }
+    expect(warehouse.score(one)).toBe(Math.round((25 / 300) * 100))
+    expect(warehouse.score({ ...right, inboundTruck: 0, packBench: 1 })).toBe(100)
+    expect(warehouse.scoreExplain()).toMatch(/out of 100/)
+    expect(warehouse.scoreExplain()).toMatch(/12 hazards/)
+  })
+
+  it('exposes equipment hotspot fields for every inspectable object', () => {
+    for (const hotspot of warehouse.hotspots) {
+      const item = warehouse.equipment[hotspot.id]
+      expect(item, hotspot.id).toBeTruthy()
+      expect(item.name).toBeTruthy()
+      expect(item.purpose).toBeTruthy()
+      expect(item.role).toBeTruthy()
+      expect(item.inputs).toBeTruthy()
+      expect(item.outputs).toBeTruthy()
+      expect(item.safety).toBeTruthy()
+    }
+  })
+
+  it('returns stage-specific coach notes', () => {
+    expect(warehouse.coachForStage('receiving', {})).toMatch(/Receiving/)
+    expect(warehouse.tip(['chocks'])).toMatch(/receiving/i)
+    expect(warehouse.tip(['conveyor'])).toMatch(/packing/i)
   })
 })

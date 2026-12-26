@@ -1,354 +1,208 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { bootLesson, kit, noiseTexture } from './engine.js';
+import { bootLesson } from './engine.js';
+import {
+  std, box, cyl, mesh, noiseTexture, wellhead, vesselH, column, pipeRack, pump,
+  flareStack, tankV, building, lampPost, worker, tree, pipeBetween, registerFactory,
+} from '../../shared/process-kit.js';
+import { attachProcessExplore, bindStageButtons } from '../../shared/process-explore.js';
+
+// Reconstructs site/assets/process/02-oil-and-gas.png: night onshore plant,
+// wellheads → separators → columns → compression → bullets / export / flare.
 
 const PRESETS = {
-  hero: { t: [0, 2.2, 0], theta: 0.55, phi: 1.15, r: 24 },
-  establishing: { t: [0, 2, 0], theta: 0.9, phi: 1.05, r: 32 },
+  hero: { t: [0, 3.2, 0], theta: 0.7, phi: 0.95, r: 46 },
+  establishing: { t: [0, 3.4, 0], theta: 0.85, phi: 0.9, r: 52 },
   inspection: { t: [0, 1.6, 0], theta: 0.4, phi: 1.22, r: 16 },
-  flange: { t: [-6.2, 1.8, -2], theta: 0.4, phi: 1.2, r: 8 },
-  hotwork: { t: [5.2, 1.2, -1.2], theta: -0.6, phi: 1.15, r: 7 },
-  pump: { t: [-1.2, 1, 3.4], theta: 0.2, phi: 1.2, r: 7 },
-  muster: { t: [1.5, 1.4, -8.2], theta: 0.1, phi: 1.25, r: 8 },
-  flare: { t: [8.5, 4, -6], theta: -0.8, phi: 1.15, r: 12 },
-  wellhead: { t: [-8, 1.2, 5], theta: 0.8, phi: 1.25, r: 7 },
-  shelter: { t: [7.2, 1.6, 5.2], theta: -1.2, phi: 1.2, r: 9 },
-  lockedpump: { t: [2.4, 1, 4.2], theta: -0.3, phi: 1.25, r: 6 },
-  extinguisher: { t: [6.2, 1.2, 3.2], theta: -1.4, phi: 1.3, r: 5 },
+  exploration: { t: [-20, 1.6, 6], theta: 1.0, phi: 1.15, r: 14 },
+  drilling: { t: [-16, 2.0, 2], theta: 0.7, phi: 1.12, r: 13 },
+  production: { t: [-12, 1.8, -2], theta: 0.5, phi: 1.15, r: 12 },
+  separation: { t: [-4, 2.6, -1], theta: 0.3, phi: 1.12, r: 14 },
+  compression: { t: [8, 2.4, 0], theta: -0.4, phi: 1.12, r: 14 },
+  export: { t: [16, 2.2, 2], theta: -0.9, phi: 1.12, r: 14 },
+  flange: { t: [-5.4, 1.8, -2.2], theta: 0.4, phi: 1.2, r: 8 },
+  hotwork: { t: [1.2, 1.6, -0.4], theta: -0.3, phi: 1.15, r: 8 },
+  pump: { t: [4.6, 1.1, 4.2], theta: 0.2, phi: 1.2, r: 7 },
+  muster: { t: [2.2, 1.4, -10.4], theta: 0.1, phi: 1.25, r: 8 },
+  flare: { t: [20.5, 5.0, -8], theta: -0.8, phi: 1.1, r: 14 },
+  wellhead: { t: [-18.4, 1.4, 4.6], theta: 0.8, phi: 1.22, r: 7 },
+  shelter: { t: [10.4, 1.6, 7.2], theta: -1.1, phi: 1.2, r: 9 },
+  lockedpump: { t: [6.6, 1.1, 4.6], theta: -0.3, phi: 1.22, r: 6 },
+  extinguisher: { t: [9.2, 1.2, 5.4], theta: -1.2, phi: 1.28, r: 5 },
 };
 
-/** Calm world-space stage marker — not selectable, not a hazard hint. */
-function stageLabelTex(text) {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 128;
-  const g = c.getContext('2d');
-  g.clearRect(0, 0, 512, 128);
-  g.fillStyle = 'rgba(11,18,32,.78)';
-  roundRect(g, 12, 28, 488, 72, 18); g.fill();
-  g.strokeStyle = 'rgba(182,196,214,.35)'; g.lineWidth = 3;
-  roundRect(g, 12, 28, 488, 72, 18); g.stroke();
-  g.fillStyle = '#F5F8FC';
-  g.font = '600 42px Manrope, Helvetica, Arial, sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(text, 256, 64);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
-function roundRect(g, x, y, w, h, r) {
-  g.beginPath();
-  g.moveTo(x + r, y);
-  g.arcTo(x + w, y, x + w, y + h, r);
-  g.arcTo(x + w, y + h, x, y + h, r);
-  g.arcTo(x, y + h, x, y, r);
-  g.arcTo(x, y, x + w, y, r);
-  g.closePath();
-}
+const STAGES = [
+  { id: 'exploration', label: 'Exploration' },
+  { id: 'drilling', label: 'Drilling' },
+  { id: 'production', label: 'Production' },
+  { id: 'separation', label: 'Separation' },
+  { id: 'compression', label: 'Compression' },
+  { id: 'export', label: 'Export' },
+];
 
 function buildScene() {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xb7c6d4);
-  scene.fog = new THREE.Fog(0xb7c6d4, 28, 70);
-  const { std, mesh, box, cyl, register, insp, pick, anim } = kit(scene);
-  const gravel = noiseTexture(0x8a7d6c, 11); gravel.repeat.set(8, 8);
-  const pad = noiseTexture(0xc5c1b6, 4); pad.repeat.set(4, 4);
+  scene.background = new THREE.Color(0x071526);
+  scene.fog = new THREE.Fog(0x0a1a2c, 70, 160);
+  const insp = {}; const pick = []; const anim = [];
+  const register = registerFactory(insp, pick);
+  const gravel = noiseTexture(0x6d6254, 11); gravel.repeat.set(12, 8);
   const M = {
-    ground: std({ map: gravel, roughness: .95 }),
-    concrete: std({ map: pad, roughness: .88 }),
-    steel: std({ color: 0xd5dde4, roughness: .35, metalness: .72 }),
-    pipe: std({ color: 0x8ea0ae, roughness: .4, metalness: .55 }),
-    yellow: std({ color: 0xf2b544, roughness: .5, metalness: .1 }),
-    orange: std({ color: 0xe07a3d, roughness: .45 }),
-    dark: std({ color: 0x2a3138, roughness: .6, metalness: .3 }),
-    green: std({ color: 0x2f8f5b, roughness: .55 }),
-    red: std({ color: 0xc44536, roughness: .45 }),
-    white: std({ color: 0xf4f7f8, roughness: .5 }),
-    glass: std({ color: 0x9ec9e8, roughness: .15, metalness: .1, emissive: 0x173044, emissiveIntensity: .4 }),
+    ground: std({ map: gravel, roughness: 0.95 }),
+    steel: std({ color: 0xd5dde4, roughness: 0.32, metalness: 0.72 }),
+    pipe: std({ color: 0x8ea0ae, roughness: 0.38, metalness: 0.55 }),
+    cyan: std({ color: 0x4ec4d9, roughness: 0.35, metalness: 0.4, emissive: 0x1a6a78, emissiveIntensity: 0.35 }),
+    yellow: std({ color: 0xf2b544, roughness: 0.5, metalness: 0.1 }),
+    orange: std({ color: 0xe07a3d, roughness: 0.45 }),
+    dark: std({ color: 0x2a3138, roughness: 0.6, metalness: 0.3 }),
+    green: std({ color: 0x2f8f5b, roughness: 0.55 }),
+    red: std({ color: 0xc44536, roughness: 0.45 }),
+    white: std({ color: 0xf4f7f8, roughness: 0.5 }),
+    wall: std({ color: 0xc5ced6, roughness: 0.7 }),
+    glass: std({ color: 0x9ec9e8, roughness: 0.15, metalness: 0.1, emissive: 0x173044, emissiveIntensity: 0.4 }),
+    blue: std({ color: 0x3c6fbf, roughness: 0.4 }),
+    lamp: std({ color: 0xfff1d2, emissive: 0xffe3bd, emissiveIntensity: 1.8 }),
     flame: new THREE.MeshBasicMaterial({ color: 0xffb15a }),
+    leaf: std({ color: 0x1e3d2a, roughness: 0.85 }),
+    wood: std({ color: 0x5a4632, roughness: 0.9 }),
+    hivis: std({ color: 0xf2c600, roughness: 0.5 }),
+    navy: std({ color: 0x1d2a3d, roughness: 0.7 }),
+    water: std({ color: 0x0c2740, roughness: 0.15, metalness: 0.4 }),
   };
 
-  const sky = mesh(new THREE.SphereGeometry(90, 24, 16), new THREE.MeshBasicMaterial({ color: 0xc5d4e2, side: THREE.BackSide }), 0, 0, 0);
-  sky.castShadow = false; sky.receiveShadow = false;
-  const ground = mesh(new THREE.CircleGeometry(40, 48), M.ground, 0, 0, 0); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
-  const slab = mesh(new THREE.PlaneGeometry(22, 16), M.concrete, 0, .02, 0); slab.rotation.x = -Math.PI / 2;
+  mesh(new THREE.SphereGeometry(140, 24, 16), new THREE.MeshBasicMaterial({ color: 0x0a1c30, side: THREE.BackSide }));
+  const ground = mesh(new THREE.CircleGeometry(70, 48), M.ground, 0, 0, 0); ground.rotation.x = -Math.PI / 2;
+  const water = mesh(new THREE.PlaneGeometry(90, 18), M.water, 0, -0.05, 22); water.rotation.x = -Math.PI / 2;
+  const hill = mesh(new THREE.SphereGeometry(18, 16, 12), std({ color: 0x163024, roughness: 1 }), -28, -8, -28);
+  mesh(new THREE.SphereGeometry(14, 16, 12), std({ color: 0x14281e, roughness: 1 }), 26, -7, -26);
 
-  scene.add(new THREE.HemisphereLight(0xfff4e4, 0x6d6458, .85));
-  const sun = new THREE.DirectionalLight(0xffe2b8, 2.6);
-  sun.position.set(12, 18, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 50 });
-  sun.shadow.bias = -.0005; scene.add(sun); scene.add(sun.target);
+  scene.add(new THREE.HemisphereLight(0x9bb4d0, 0x2a241c, 0.7));
+  const moon = new THREE.DirectionalLight(0xd5e4f5, 1.15);
+  moon.position.set(-12, 22, 8); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048);
+  Object.assign(moon.shadow.camera, { left: -36, right: 36, top: 28, bottom: -28, near: 1, far: 90 });
+  scene.add(moon); scene.add(moon.target);
 
-  // pipe rack
-  const rack = new THREE.Group(); scene.add(rack);
-  for (let x = -6; x <= 6; x += 3) {
-    box(.18, 3.2, .18, M.dark, x, 1.6, -1.15, rack);
-    box(.18, 3.2, .18, M.dark, x, 1.6, 1.15, rack);
-  }
-  box(13, .16, .16, M.dark, 0, 3.2, -1.15, rack);
-  box(13, .16, .16, M.dark, 0, 3.2, 1.15, rack);
-  [-.2, .35, .9].forEach((y, i) => {
-    const p = cyl(.16, .16, 13.2, i === 1 ? M.yellow : M.pipe, 0, 2.2 + y * .35, 0, rack);
-    p.rotation.z = Math.PI / 2;
-  });
+  // Roads
+  const road = mesh(new THREE.PlaneGeometry(48, 3.2), std({ color: 0x2a2e33, roughness: 0.9 }), 0, 0.03, 8); road.rotation.x = -Math.PI / 2;
 
-  // separators + weeping flange
-  const vessels = new THREE.Group(); scene.add(vessels); vessels.position.set(-6.2, 0, -2.2);
-  [0, 2.3].forEach((z) => {
-    const body = cyl(.7, .7, 4.4, M.steel, 0, 1.35, z, vessels); body.rotation.z = Math.PI / 2;
-    cyl(.2, .2, .7, M.dark, -1.5, .55, z, vessels);
-    cyl(.2, .2, .7, M.dark, 1.5, .55, z, vessels);
-    box(1.1, .12, .5, M.dark, -1.5, .2, z, vessels);
-    box(1.1, .12, .5, M.dark, 1.5, .2, z, vessels);
-  });
-  const flange = cyl(.28, .28, .18, M.yellow, 2.15, 1.35, 0, vessels); flange.rotation.z = Math.PI / 2;
-  const dripMat = new THREE.MeshStandardMaterial({ color: 0x9fd7c8, roughness: .15, metalness: .05, transparent: true, opacity: .85, emissive: 0x1a4, emissiveIntensity: .2 });
-  const drip = mesh(new THREE.SphereGeometry(.08, 12, 12), dripMat, 2.35, .7, 0, vessels);
-  const det = box(.28, .18, .16, M.dark, 1.4, 2.15, .2, vessels);
-  const lamp = mesh(new THREE.SphereGeometry(.07, 12, 12), new THREE.MeshStandardMaterial({ color: 0xff5a3c, emissive: 0xff3b2e, emissiveIntensity: 1.4 }), 1.4, 2.32, .2, vessels);
-  const alarm = new THREE.PointLight(0xff4d3a, 2, 4, 2); alarm.position.set(1.4, 2.3, .2); vessels.add(alarm);
-  anim.push((t) => { const p = (Math.sin(t * 6) + 1) / 2; lamp.material.emissiveIntensity = .3 + p * 2; alarm.intensity = p * 4; drip.position.y = .85 - (t % 1.2) * .55; drip.material.opacity = 1 - (t % 1.2) / 1.2; });
-  // Neutral label: do not hint that this vessel is a scored finding.
+  // Exploration / drilling / production — well pad on the left
+  const well = wellhead(scene, -18.4, 4.6, M); register(well, 'wellhead', 'Wellhead', [0, 2.2, 0]);
+  wellhead(scene, -20.6, 2.2, M);
+  wellhead(scene, -16.2, 2.8, M);
+  wellhead(scene, -19.0, 0.4, M);
+  worker(scene, -17.2, 5.6, M, 0.4);
+  worker(scene, -15.4, 1.2, M, -0.3);
+  lampPost(scene, -21, 7, M, 5.2);
+  lampPost(scene, -14, 7.4, M, 5.2);
+
+  // Separation and treatment
+  const vessels = new THREE.Group(); scene.add(vessels); vessels.position.set(-5.4, 0, -2.2);
+  vesselH(vessels, 0, 1.35, 0, M, 4.6, 0.72);
+  vesselH(vessels, 0, 1.35, 2.4, M, 4.6, 0.72);
+  const flange = cyl(0.28, 0.28, 0.18, M.yellow, 2.3, 1.35, 0, vessels); flange.rotation.z = Math.PI / 2;
+  const dripMat = new THREE.MeshStandardMaterial({ color: 0x9fd7c8, roughness: 0.15, transparent: true, opacity: 0.85, emissive: 0x114433, emissiveIntensity: 0.2 });
+  const drip = mesh(new THREE.SphereGeometry(0.08, 12, 12), dripMat, 2.5, 0.7, 0, vessels);
+  const lamp = mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshStandardMaterial({ color: 0xff5a3c, emissive: 0xff3b2e, emissiveIntensity: 1.4 }), 1.4, 2.3, 0.2, vessels);
+  const alarm = new THREE.PointLight(0xff4d3a, 2, 5, 2); alarm.position.set(1.4, 2.3, 0.2); vessels.add(alarm);
+  anim.push((t) => { const p = (Math.sin(t * 6) + 1) / 2; lamp.material.emissiveIntensity = 0.3 + p * 2; alarm.intensity = p * 4; drip.position.y = 0.85 - (t % 1.2) * 0.55; });
   register(vessels, 'flange', 'Separator', [0, 3.2, 1]);
 
-  // hot work without a permit
-  const hot = new THREE.Group(); scene.add(hot); hot.position.set(5.4, 0, -1.4);
-  box(1.6, 1.15, .08, M.orange, -.4, .7, .7, hot);
-  box(1.6, 1.15, .08, M.yellow, .5, .7, -.5, hot);
-  cyl(.16, .16, .9, M.dark, .9, .45, .2, hot);
-  box(.55, .28, .35, M.dark, -.2, .35, 0, hot);
-  const spark = mesh(new THREE.SphereGeometry(.06, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffe08a }), 0, .7, .1, hot);
-  const sparkLight = new THREE.PointLight(0xffb15a, 3, 5, 2); sparkLight.position.set(0, .8, 0); hot.add(sparkLight);
-  anim.push((t, reduced) => { spark.position.y = .55 + Math.abs(Math.sin(t * 18)) * .45; spark.position.x = Math.sin(t * 23) * .15; sparkLight.intensity = reduced ? 1.5 : 1 + Math.abs(Math.sin(t * 18)) * 4; });
-  // Label the equipment (pipe rack), not the hazard name.
-  register(hot, 'hotwork', 'Pipe rack', [0, 2.1, 0]);
+  column(scene, -1.2, -4.6, M, 9.2, 0.58);
+  column(scene, 0.6, -4.8, M, 10.4, 0.5);
+  column(scene, 2.2, -4.4, M, 8.4, 0.62);
+  tankV(scene, -2.8, -6.6, M, 0.9, 3.2);
 
-  // pump missing a lock
-  const pump = new THREE.Group(); scene.add(pump); pump.position.set(-1.4, 0, 3.6);
-  box(1.5, .35, .9, M.dark, 0, .2, 0, pump);
-  cyl(.38, .38, .7, M.steel, -.2, .7, 0, pump); cyl(.38, .38, .7, M.steel, -.2, .7, 0, pump).rotation.z = Math.PI / 2;
-  box(.7, .55, .5, M.dark, .55, .6, 0, pump);
-  box(.08, .7, .35, M.yellow, -1.05, 1.15, 0, pump);
-  box(.22, .08, .08, M.red, -1.02, 1.35, 0, pump);
-  register(pump, 'pump', 'Transfer pump', [0, 2, 0]);
+  const rack = pipeRack(scene, 1.4, -0.2, M, 14, 0);
+  pipeRack(scene, 1.4, -2.4, M, 14, 0);
+  pipeRack(scene, 8.6, 2.6, M, 10, Math.PI / 2);
+  register(rack, 'hotwork', 'Pipe rack', [0, 3.4, 0]);
+  const hot = new THREE.Group(); scene.add(hot); hot.position.set(1.2, 0, -0.4);
+  const spark = mesh(new THREE.SphereGeometry(0.06, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffe08a }), 0.4, 0.7, 0.3, hot);
+  const sparkLight = new THREE.PointLight(0xffb15a, 3, 6, 2); sparkLight.position.set(0.4, 0.8, 0.3); hot.add(sparkLight);
+  anim.push((t, reduced) => { spark.position.y = 0.55 + Math.abs(Math.sin(t * 18)) * 0.45; sparkLight.intensity = reduced ? 1.5 : 1 + Math.abs(Math.sin(t * 18)) * 4; });
 
-  // isolated pump, lock fitted
-  const locked = new THREE.Group(); scene.add(locked); locked.position.set(2.6, 0, 4.4);
-  box(1.3, .3, .8, M.dark, 0, .18, 0, locked);
-  cyl(.32, .32, .6, M.steel, 0, .6, 0, locked);
-  box(.08, .6, .3, M.green, -.85, 1.05, 0, locked);
-  mesh(new THREE.TorusGeometry(.08, .025, 8, 12), M.yellow, -.78, 1.2, .12, locked);
-  register(locked, 'lockedpump', 'Isolated pump', [0, 1.8, 0]);
-
-  // blocked muster gate
-  const muster = new THREE.Group(); scene.add(muster); muster.position.set(1.2, 0, -8.4);
-  box(.12, 1.6, 2.2, M.dark, -1.5, .8, 0, muster);
-  box(.12, 1.6, 2.2, M.dark, 1.5, .8, 0, muster);
-  box(1.2, 1.5, .08, M.green, 0, .75, 0, muster);
-  cyl(.28, .28, .7, M.orange, -.15, .35, .45, muster);
-  cyl(.28, .28, .7, M.red, .25, .35, .55, muster);
-  box(.7, .45, .55, M.yellow, .05, .95, .4, muster);
-  const sign = box(.7, .4, .06, M.green, 0, 2.15, 0, muster);
-  sign.material = std({ color: 0x1f8a4c, emissive: 0x145c32, emissiveIntensity: .35 });
-  register(muster, 'muster', 'Muster gate', [0, 2.6, .4]);
-
-  // flare stack, operating as designed
-  const flare = new THREE.Group(); scene.add(flare); flare.position.set(8.6, 0, -6.2);
-  cyl(.28, .45, 7.2, M.steel, 0, 3.6, 0, flare);
-  cyl(.7, .9, .4, M.dark, 0, .25, 0, flare);
-  const flame = mesh(new THREE.ConeGeometry(.55, 1.6, 14), M.flame, 0, 8.1, 0, flare); flame.castShadow = false;
-  const core = mesh(new THREE.ConeGeometry(.22, .9, 10), new THREE.MeshBasicMaterial({ color: 0xfff1c2 }), 0, 8.15, 0, flare); core.castShadow = false;
-  const fl = new THREE.PointLight(0xff8a2a, 22, 24, 2); fl.position.set(0, 7.6, 0); flare.add(fl);
-  anim.push((t, reduced) => { const s = reduced ? 1 : 1 + Math.sin(t * 7) * .12; flame.scale.set(s, 1 + Math.sin(t * 9) * .2, s); core.scale.y = flame.scale.y; fl.intensity = 14 + Math.sin(t * 8) * 4; });
-  register(flare, 'flare', 'Flare stack', [0, 8.2, 0]);
-
-  // wellhead
-  const well = new THREE.Group(); scene.add(well); well.position.set(-8.2, 0, 5.2);
-  box(1.6, .15, 1.6, M.dark, 0, .08, 0, well);
-  cyl(.18, .18, 1.5, M.steel, 0, .9, 0, well);
-  cyl(.42, .42, .28, M.dark, 0, 1.5, 0, well);
-  box(.15, .15, .7, M.red, .35, 1.15, 0, well);
-  box(.15, .15, .7, M.green, -.35, 1.15, 0, well);
-  cyl(.08, .08, .5, M.yellow, .7, 1.15, 0, well).rotation.z = Math.PI / 2;
-  register(well, 'wellhead', 'Wellhead', [0, 2.2, 0]);
-
-  // control shelter
-  const shelter = new THREE.Group(); scene.add(shelter); shelter.position.set(7.4, 0, 5.4);
-  box(3.4, 2.4, 2.6, M.white, 0, 1.2, 0, shelter);
-  box(3.6, .16, 2.9, M.dark, 0, 2.45, 0, shelter);
-  box(.9, 1.6, .08, M.dark, -.6, .85, 1.32, shelter);
-  box(1.1, .7, .08, M.glass, .7, 1.45, 1.32, shelter);
-  box(.5, .35, .4, M.steel, 1.3, 2.2, .4, shelter);
+  // Compression and metering
+  building(scene, 8.2, -1.2, M, 6.4, 3.6, 4.4, M.wall);
+  cyl(0.7, 0.7, 0.35, M.steel, 6.4, 3.9, -1.2, scene, 16);
+  cyl(0.7, 0.7, 0.35, M.steel, 8.2, 3.9, -1.2, scene, 16);
+  cyl(0.7, 0.7, 0.35, M.steel, 10.0, 3.9, -1.2, scene, 16);
+  const shelter = building(scene, 10.4, 7.2, M, 3.4, 2.4, 2.6, M.white);
   register(shelter, 'shelter', 'Control shelter', [0, 3, 0]);
 
-  // extinguisher
-  const ext = new THREE.Group(); scene.add(ext); ext.position.set(6.1, 0, 3.4);
-  cyl(.1, .1, .55, M.red, 0, .7, 0, ext);
-  box(.22, .05, .05, M.dark, .05, .98, 0, ext);
-  box(.04, .5, .5, M.white, -.16, 1.15, 0, ext);
+  const pumpG = pump(scene, 4.6, 4.2, M); register(pumpG, 'pump', 'Transfer pump', [0, 2, 0]);
+  box(0.08, 0.7, 0.35, M.yellow, 3.55, 1.15, 4.2);
+  box(0.22, 0.08, 0.08, M.red, 3.58, 1.35, 4.2);
+  const locked = pump(scene, 6.6, 4.6, M); register(locked, 'lockedpump', 'Isolated pump', [0, 1.8, 0]);
+  box(0.08, 0.6, 0.3, M.green, 5.75, 1.05, 4.6);
+  mesh(new THREE.TorusGeometry(0.08, 0.025, 8, 12), M.yellow, 5.82, 1.2, 4.72);
+
+  const ext = new THREE.Group(); scene.add(ext); ext.position.set(9.2, 0, 5.4);
+  cyl(0.1, 0.1, 0.55, M.red, 0, 0.7, 0, ext);
   register(ext, 'extinguisher', 'Fire extinguisher', [0, 1.7, 0]);
 
-  // ---------------------------------------------------------------------------
-  // Illustrative process chain (fictional pad only): inlet → separator → rack →
-  // pumps → flare / export. Connecting runs + calm stage labels; not selectable.
-  // ---------------------------------------------------------------------------
-  const flow = new THREE.Group(); scene.add(flow);
-  const Mflow = std({ color: 0x6f8496, roughness: .42, metalness: .5 });
-  const MflowGas = std({ color: 0xa8b4c0, roughness: .4, metalness: .45 });
-  const Mribbon = new THREE.MeshBasicMaterial({ color: 0xf2b544, transparent: true, opacity: .22, depthWrite: false });
-  const Mchev = new THREE.MeshBasicMaterial({ color: 0xf2b544, transparent: true, opacity: .55, depthWrite: false });
+  // Export bullets, line, flare
+  vesselH(scene, 15.4, 1.5, 3.4, M, 5.2, 0.85);
+  vesselH(scene, 15.4, 1.5, 5.6, M, 5.2, 0.85);
+  pipeBetween(scene, -18.4, 1.2, 4.6, -8, 1.2, 0.2, M.pipe, 0.1);
+  pipeBetween(scene, -8, 1.2, 0.2, -5.4, 1.35, -2.2, M.pipe, 0.1);
+  pipeBetween(scene, -3.2, 1.5, -2.2, 1.4, 2.2, -0.2, M.cyan, 0.09);
+  pipeBetween(scene, 1.4, 2.2, -0.2, 8.2, 2.4, -1.2, M.cyan, 0.09);
+  pipeBetween(scene, 8.2, 1.4, 1.2, 15.4, 1.5, 3.4, M.pipe, 0.1);
+  pipeBetween(scene, 15.4, 1.5, 5.6, 20, 0.7, 6.2, M.yellow, 0.1);
 
-  function pipeBetween(ax, ay, az, bx, by, bz, mat = Mflow, r = .11) {
-    const a = new THREE.Vector3(ax, ay, az);
-    const b = new THREE.Vector3(bx, by, bz);
-    const dir = b.clone().sub(a);
-    const len = dir.length();
-    if (len < .01) return null;
-    const mid = a.clone().add(b).multiplyScalar(.5);
-    const m = cyl(r, r, len, mat, mid.x, mid.y, mid.z, flow);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-    m.castShadow = true;
-    return m;
-  }
-  function elbow(x, y, z, mat = Mflow, r = .13) {
-    return mesh(new THREE.SphereGeometry(r, 12, 12), mat, x, y, z, flow);
-  }
-  function stageMarker(text, x, y, z, scale = 1.9) {
-    const tx = stageLabelTex(text);
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthTest: true, opacity: .94 }));
-    const aspect = tx.image.width / tx.image.height;
-    s.scale.set(scale * aspect * .42, scale * .42, 1);
-    s.position.set(x, y, z);
-    s.renderOrder = 6;
-    flow.add(s);
-    return s;
-  }
-
-  // Wellhead / inlet → separator train (west side of vessels)
-  pipeBetween(-7.5, 1.15, 5.2, -7.5, 1.15, 2.4);
-  elbow(-7.5, 1.15, 2.4);
-  pipeBetween(-7.5, 1.15, 2.4, -7.5, 1.15, -2.2);
-  elbow(-7.5, 1.15, -2.2);
-  pipeBetween(-7.5, 1.15, -2.2, -7.7, 1.35, -2.2);
-  elbow(-7.7, 1.35, -2.2);
-  pipeBetween(-7.7, 1.35, -2.2, -6.9, 1.35, -2.2);
-
-  // Separator train → pipe rack (east of vessels, up into rack run)
-  pipeBetween(-4.05, 1.35, -2.2, -3.2, 1.35, -2.2);
-  elbow(-3.2, 1.35, -2.2);
-  pipeBetween(-3.2, 1.35, -2.2, -3.2, 2.25, -2.2);
-  elbow(-3.2, 2.25, -2.2);
-  pipeBetween(-3.2, 2.25, -2.2, -3.2, 2.25, 0);
-  elbow(-3.2, 2.25, 0);
-  pipeBetween(-3.2, 2.25, 0, -1.4, 2.25, 0);
-
-  // Rack → transfer pumps (drop south from rack)
-  elbow(-1.4, 2.25, 0);
-  pipeBetween(-1.4, 2.25, 0, -1.4, 2.25, 2.4);
-  elbow(-1.4, 2.25, 2.4);
-  pipeBetween(-1.4, 2.25, 2.4, -1.4, .85, 2.4);
-  elbow(-1.4, .85, 2.4);
-  pipeBetween(-1.4, .85, 2.4, -1.4, .85, 3.2);
-
-  // Branch along skid toward second pump (illustrative continuity)
-  pipeBetween(-.6, .55, 3.8, 2.0, .55, 4.2, Mflow, .09);
-
-  // Rack east → flare (gas relief path) — thinner, lighter pipe
-  pipeBetween(4.2, 2.25, 0, 6.4, 2.25, 0, MflowGas, .1);
-  elbow(6.4, 2.25, 0, MflowGas, .12);
-  pipeBetween(6.4, 2.25, 0, 6.4, 2.25, -3.2, MflowGas, .1);
-  elbow(6.4, 2.25, -3.2, MflowGas, .12);
-  pipeBetween(6.4, 2.25, -3.2, 8.2, 3.2, -5.4, MflowGas, .1);
-  elbow(8.2, 3.2, -5.4, MflowGas, .12);
-  pipeBetween(8.2, 3.2, -5.4, 8.6, 4.0, -6.0, MflowGas, .1);
-
-  // Export stub from pumps toward pad edge (decorative; not selectable)
-  pipeBetween(2.8, .55, 4.4, 5.2, .55, 4.6, Mflow, .1);
-  elbow(5.2, .55, 4.6);
-  pipeBetween(5.2, .55, 4.6, 9.4, .55, 4.8, Mflow, .1);
-  // Export flange / end marker
-  cyl(.22, .22, .14, M.yellow, 9.55, .55, 4.82, flow).rotation.z = Math.PI / 2;
-  box(.5, .08, .35, M.dark, 9.85, .25, 4.82, flow);
-
-  // Calm stage labels (no hazard wording)
-  stageMarker('1  Inlet', -8.2, 3.0, 5.2, 1.7);
-  stageMarker('2  Separator', -6.2, 3.6, -3.4, 1.85);
-  stageMarker('3  Pipe rack', 0.2, 3.85, -0.15, 1.85);
-  stageMarker('4  Transfer pumps', 0.6, 2.55, 4.5, 1.85);
-  stageMarker('5  Flare', 8.6, 9.4, -6.2, 1.7);
-  stageMarker('5  Export', 10.3, 1.35, 4.5, 1.55);
-
-  // Subtle ground ribbon + chevrons along the main process path
-  // Path on pad: wellhead → separator → rack mid → pumps → split (flare / export)
-  const ribbonPts = [
-    [-8.0, 5.0], [-7.4, 2.2], [-7.4, -1.6], [-5.0, -1.8],
-    [-3.0, -0.6], [-1.4, 0.4], [-1.4, 2.6], [0.4, 3.8],
-  ];
-  for (let i = 0; i < ribbonPts.length - 1; i++) {
-    const [x0, z0] = ribbonPts[i];
-    const [x1, z1] = ribbonPts[i + 1];
-    const dx = x1 - x0, dz = z1 - z0;
-    const len = Math.hypot(dx, dz);
-    const midX = (x0 + x1) / 2, midZ = (z0 + z1) / 2;
-    const strip = mesh(new THREE.PlaneGeometry(len, .38), Mribbon, midX, .04, midZ, flow);
-    strip.rotation.x = -Math.PI / 2;
-    strip.rotation.z = -Math.atan2(dz, dx);
-    strip.receiveShadow = false; strip.castShadow = false;
-  }
-  // Flare branch ribbon (lighter)
-  {
-    const strip = mesh(new THREE.PlaneGeometry(7.2, .28), Mribbon, 5.2, .04, -2.8, flow);
-    strip.rotation.x = -Math.PI / 2;
-    strip.rotation.z = -Math.atan2(-5.2, 3.4);
-    strip.material = Mribbon.clone();
-    strip.material.opacity = .16;
-    strip.receiveShadow = false; strip.castShadow = false;
-  }
-  // Export branch ribbon
-  {
-    const strip = mesh(new THREE.PlaneGeometry(6.5, .28), Mribbon, 6.0, .04, 4.6, flow);
-    strip.rotation.x = -Math.PI / 2;
-    strip.receiveShadow = false; strip.castShadow = false;
-  }
-
-  const chevrons = [];
-  const chevronSpots = [
-    [-7.6, 3.6, Math.PI], [-7.5, 0.2, Math.PI], [-5.6, -1.7, -Math.PI / 2],
-    [-3.4, -0.9, -0.4], [-1.5, 1.4, 0], [0.2, 3.6, -1.2],
-    [4.0, -1.0, -0.9], [7.2, 4.55, -1.55],
-  ];
-  chevronSpots.forEach(([x, z, yaw]) => {
-    const g = new THREE.Group(); flow.add(g); g.position.set(x, .05, z); g.rotation.y = yaw;
-    const mat = Mchev.clone();
-    const a = mesh(new THREE.PlaneGeometry(.32, .1), mat, -.08, 0, 0, g);
-    a.rotation.x = -Math.PI / 2; a.rotation.z = .45;
-    const b = mesh(new THREE.PlaneGeometry(.32, .1), mat, .08, 0, 0, g);
-    b.rotation.x = -Math.PI / 2; b.rotation.z = -.45;
-    a.receiveShadow = false; a.castShadow = false;
-    b.receiveShadow = false; b.castShadow = false;
-    chevrons.push({ g, mat });
-  });
-  // Soft pulse only when motion is allowed — static under prefers-reduced-motion.
+  const flare = flareStack(scene, 20.5, -8, M);
+  register(flare, 'flare', 'Flare stack', [0, 10.4, 0]);
   anim.push((t, reduced) => {
-    if (reduced) {
-      chevrons.forEach(({ mat }) => { mat.opacity = .5; });
-      return;
-    }
-    chevrons.forEach(({ mat }, i) => {
-      const phase = (Math.sin(t * 1.4 - i * .45) + 1) * .5;
-      mat.opacity = .32 + phase * .38;
-    });
+    const s = reduced ? 1 : 1 + Math.sin(t * 7) * 0.12;
+    flare.userData.flame.scale.set(s, 1 + Math.sin(t * 9) * 0.2, s);
+    flare.userData.light.intensity = 14 + Math.sin(t * 8) * 4;
   });
+  pipeBetween(scene, 2.2, 2.3, -0.2, 18, 3.4, -7.2, M.pipe, 0.08);
 
-  // yellow walkway and a few bollards so the pad reads as a place
-  const line = mesh(new THREE.PlaneGeometry(14, .12), M.yellow, 0, .03, 2.2); line.rotation.x = -Math.PI / 2; line.receiveShadow = true;
-  [[-9, -6], [9, -6], [-9, 6], [9, 6]].forEach(([x, z]) => cyl(.12, .12, .8, M.yellow, x, .4, z));
+  const muster = new THREE.Group(); scene.add(muster); muster.position.set(2.2, 0, -10.4);
+  box(0.12, 1.6, 2.2, M.dark, -1.5, 0.8, 0, muster);
+  box(0.12, 1.6, 2.2, M.dark, 1.5, 0.8, 0, muster);
+  box(1.2, 1.5, 0.08, M.green, 0, 0.75, 0, muster);
+  cyl(0.28, 0.28, 0.7, M.orange, -0.15, 0.35, 0.45, muster);
+  cyl(0.28, 0.28, 0.7, M.red, 0.25, 0.35, 0.55, muster);
+  register(muster, 'muster', 'Muster gate', [0, 2.6, 0.4]);
+
+  for (let x = -12; x <= 18; x += 6) lampPost(scene, x, 9.2, M, 5);
+  tree(scene, -24, -10, M); tree(scene, 24, -12, M); tree(scene, 22, 10, M);
+
+  // Illustrative slug moving along the cyan process line.
+  const slug = mesh(new THREE.SphereGeometry(0.16, 10, 8), M.cyan, -5, 2.2, -1, scene);
+  slug.castShadow = false;
+  anim.push((t, reduced) => {
+    if (reduced) return;
+    const k = (t * 0.15) % 1;
+    slug.position.set(-5 + k * 20, 2.2, -1 + k * 4);
+  });
 
   return { scene, insp, pick, anim };
 }
 
-bootLesson({
-  buildScene,
-  presets: PRESETS,
-  accent: 0xf2b544,
-  ariaLabel: '3D gas processing pad',
-});
+bootLesson({ buildScene, presets: PRESETS, accent: 0xf2b544, ariaLabel: '3D gas processing plant' });
+
+const wrap = () => {
+  const W = window.XRWarehouse; if (!W || W._exploreWrapped) return;
+  W._exploreWrapped = true;
+  const orig = W.createView;
+  const views = [];
+  W.createView = (opts) => {
+    const v = orig(opts);
+    if (v) { views.push(v); if (v.camera) { v.camera.far = 420; v.camera.updateProjectionMatrix(); } if (v.controls && v.controls.limits) v.controls.limits.rMax = 92; }
+    if (views.length >= 2) {
+      attachProcessExplore({
+        heroView: views[0], simView: views[1], stages: STAGES, accent: 'rgba(242,181,68,.5)',
+        simHost: () => document.querySelector('[data-screen-label="Simulation"]'),
+      });
+      bindStageButtons(() => {
+        const start = [...document.querySelectorAll('button')].find((b) => /Start the Simulation|Try the Simulation|Launch full screen/i.test(b.textContent || ''));
+        if (start) start.click();
+      });
+    }
+    return v;
+  };
+};
+if (window.XRWarehouse) wrap();
+else window.addEventListener('xrwarehouse-ready', wrap, { once: true });

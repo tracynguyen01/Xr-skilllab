@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test'
 
 const stages = [
-  { title: 'Exploration and appraisal', text: 'Identify and assess potential subsurface resources.', live: false },
-  { title: 'Well planning and drilling', text: 'Plan and construct a well to access the reservoir.', live: false },
-  { title: 'Production', text: 'Bring the produced wellstream to the surface.', live: false },
+  { title: 'Exploration and appraisal', text: 'Identify and assess potential subsurface resources.', live: true },
+  { title: 'Well planning and drilling', text: 'Plan and construct a well to access the reservoir.', live: true },
+  { title: 'Production', text: 'Bring the produced wellstream to the surface.', live: true },
   { title: 'Separation and treatment', text: 'Separate fluids and prepare gas to meet required quality specifications.', live: true },
-  { title: 'Compression and metering', text: 'Prepare and measure gas for onward transport.', live: false },
-  { title: 'Pipeline and export', text: 'Transfer processed gas to downstream networks or markets.', live: false },
+  { title: 'Compression and metering', text: 'Prepare and measure gas for onward transport.', live: true },
+  { title: 'Pipeline and export', text: 'Transfer processed gas to downstream networks or markets.', live: true },
 ]
 
 test('Oil & Gas end-to-end process journey sits above the 3D demo', async ({ page }) => {
@@ -50,7 +50,7 @@ test('Oil & Gas end-to-end process journey sits above the 3D demo', async ({ pag
   const contained = await img.evaluate((el) => getComputedStyle(el).objectFit)
   expect(contained).toBe('contain')
 
-  const cta = section.getByRole('link', { name: 'Explore this stage in 3D' })
+  const cta = section.getByRole('link', { name: 'Start Immersive Experience' })
   await expect(cta).toHaveAttribute('href', '#demo')
   const processTop = await section.evaluate((el) => el.getBoundingClientRect().top)
   const demoTop = await demo.evaluate((el) => el.getBoundingClientRect().top)

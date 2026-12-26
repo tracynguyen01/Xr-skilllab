@@ -2,11 +2,11 @@ import { expect, test } from '@playwright/test'
 
 const stages = [
   { title: 'Receive and store raw materials', text: 'Materials arrive and are placed in designated storage.', live: true },
-  { title: 'Verify and prepare a batch', text: 'Confirm material identity and prepare the planned batch.', live: false },
+  { title: 'Verify and prepare a batch', text: 'Confirm material identity and prepare the planned batch.', live: true },
   { title: 'Process and mix', text: 'Materials undergo the relevant batch process.', live: true },
-  { title: 'Sample and quality check', text: 'Product is checked against required quality criteria.', live: false },
-  { title: 'Store finished product', text: 'Approved product is transferred to suitable finished-goods storage.', live: false },
-  { title: 'Package and dispatch', text: 'Product is packaged, labelled, and sent onward.', live: false },
+  { title: 'Sample and quality check', text: 'Product is checked against required quality criteria.', live: true },
+  { title: 'Store finished product', text: 'Approved product is transferred to suitable finished-goods storage.', live: true },
+  { title: 'Package and dispatch', text: 'Product is packaged, labelled, and sent onward.', live: true },
 ]
 
 test('Chemical Processing end-to-end process journey sits above the 3D demo', async ({ page }) => {
@@ -31,8 +31,7 @@ test('Chemical Processing end-to-end process journey sits above the 3D demo', as
     else await expect(item.getByText('In this 3D scene')).toHaveCount(0)
   }
 
-  await expect(section.getByText(/scenario-awareness topics/i)).toBeVisible()
-  await expect(section.getByText(/not a quality check, finished-goods storage, packaging, or a batch record/i)).toBeVisible()
+  await expect(section.getByText(/reconstructs the original batch-plant illustration/i)).toBeVisible()
 
   const img = section.locator('img')
   await expect(img).toHaveAttribute('alt', /Fictional illustrative overview of a chemical batch-plant concept/i)
@@ -53,7 +52,7 @@ test('Chemical Processing end-to-end process journey sits above the 3D demo', as
   const contained = await img.evaluate((el) => getComputedStyle(el).objectFit)
   expect(contained).toBe('contain')
 
-  const cta = section.getByRole('link', { name: 'Explore this stage in 3D' })
+  const cta = section.getByRole('link', { name: 'Start Immersive Experience' })
   await expect(cta).toHaveAttribute('href', '#demo')
   const processTop = await section.evaluate((el) => el.getBoundingClientRect().top)
   const demoTop = await demo.evaluate((el) => el.getBoundingClientRect().top)

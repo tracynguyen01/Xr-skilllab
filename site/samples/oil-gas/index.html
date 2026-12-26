@@ -67,6 +67,7 @@ h1,h2,h3,p{margin:0}
 .process-follow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:22px}
 .process-scope{flex:1 1 280px;max-width:740px;margin:0;color:#B6C4D6;font-size:15px;text-wrap:pretty}
 .process-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;background:#F2B544;color:#0B1220;font-size:16px;font-weight:700;text-align:center}
+.process-enter{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid #F2B544;background:transparent;color:#F2B544;font-size:12px;font-weight:700;cursor:pointer}
 .process-cta:hover,.process-cta:focus{background:#FFD27A;color:#0B1220;text-decoration:none}
 @media (min-width:900px){.process-card h3{font-size:14px}}
 @media (min-width:1100px){.process-card h3{font-size:15px}.process-card p{font-size:14px}}
@@ -176,7 +177,7 @@ h1,h2,h3,p{margin:0}
 
   <section id="process" class="process-band" aria-labelledby="processTitle">
     <div class="process-section">
-      <p class="process-kicker">Where this scene sits</p>
+      <p class="process-kicker">Process navigator</p>
       <h2 id="processTitle">End-to-end process</h2>
       <p class="process-lede">A fictional illustrative educational overview of an onshore gas-processing concept. It is not a real facility procedure, a certification, AI coaching, or a live digital twin.</p>
       <figure class="process-figure">
@@ -186,28 +187,34 @@ h1,h2,h3,p{margin:0}
             <img src="../../assets/process/02-oil-and-gas.png" width="1891" height="831" alt="Fictional illustrative overview of an onshore gas-processing concept: concept art of a pad with vessels, pipework, a flare, and pipe runs. Stage names are in the text, not in the picture." loading="lazy" decoding="async">
           </picture>
         </div>
-        <figcaption class="process-caption">Fictional concept art for this overview. It is not a real facility, a layout drawing, or an operating diagram.</figcaption>
+        <figcaption class="process-caption">Original concept art, kept as a design reference. The live 3D environment reconstructs this layout. It is not a real site or an operating diagram.</figcaption>
       </figure>
       <ol class="process-journey">
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Exploration and appraisal</h3>
             <p>Identify and assess potential subsurface resources.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="exploration">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Well planning and drilling</h3>
             <p>Plan and construct a well to access the reservoir.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="drilling">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Production</h3>
             <p>Bring the produced wellstream to the surface.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="production">Enter this stage</button>
           </div>
         </li>
         <li class="process-stage process-stage-live">
@@ -216,26 +223,31 @@ h1,h2,h3,p{margin:0}
             <h3>Separation and treatment</h3>
             <p>Separate fluids and prepare gas to meet required quality specifications.</p>
             <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="separation">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Compression and metering</h3>
             <p>Prepare and measure gas for onward transport.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="compression">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Pipeline and export</h3>
             <p>Transfer processed gas to downstream networks or markets.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="export">Enter this stage</button>
           </div>
         </li>
       </ol>
       <div class="process-follow">
-        <p id="processScope" class="process-scope">The live 3D scene covers separator vessels on a fictional onshore gas-processing pad, where fluids are split before the pipe rack. A wellhead inlet, transfer pumps, a flare, and a short export stub are also drawn on the pad; they are not compressors, meters, or a pipeline. Exploration and appraisal, well planning and drilling, production, compression and metering, and pipeline and export are context only and are not playable stages.</p>
-        <a class="process-cta" href="#demo" aria-describedby="processScope">Explore this stage in 3D</a>
+        <p id="processScope" class="process-scope">The live 3D environment reconstructs the original onshore gas-plant illustration: well pad, separation and treatment, pipe racks, compression area, storage, flare, and export. Select a stage to enter that location. The original illustration remains as a design reference. This is a fictional teaching scene.</p>
+        <a class="process-cta" href="#demo" aria-describedby="processScope">Start Immersive Experience</a>
       </div>
     </div>
   </section>

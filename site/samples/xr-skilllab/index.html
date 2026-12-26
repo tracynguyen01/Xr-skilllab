@@ -66,6 +66,7 @@ h1,h2,h3,p{margin:0}
 .process-follow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:22px}
 .process-scope{flex:1 1 280px;max-width:740px;margin:0;color:#B6C4D6;font-size:15px;text-wrap:pretty}
 .process-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;background:#42DDC5;color:#0B1220;font-size:16px;font-weight:700;text-align:center}
+.process-enter{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid #42DDC5;background:transparent;color:#42DDC5;font-size:12px;font-weight:700;cursor:pointer}
 .process-cta:hover,.process-cta:focus{background:#6CE7D3;color:#0B1220;text-decoration:none}
 @media (min-width:900px){.process-card h3{font-size:14px}}
 @media (min-width:1100px){.process-card h3{font-size:15px}.process-card p{font-size:14px}}
@@ -175,7 +176,7 @@ h1,h2,h3,p{margin:0}
 
   <section id="process" class="process-band" aria-labelledby="processTitle">
     <div class="process-section">
-      <p class="process-kicker">Where this scene sits</p>
+      <p class="process-kicker">Process navigator</p>
       <h2 id="processTitle">End-to-end process</h2>
       <p class="process-lede">A fictional illustrative educational overview of how goods can move through a warehouse. It is not a real warehouse procedure, a certification, AI coaching, or a live digital twin.</p>
       <figure class="process-figure">
@@ -185,21 +186,25 @@ h1,h2,h3,p{margin:0}
             <img src="../../assets/process/01-warehouse-safety.png" width="1672" height="941" alt="Fictional illustrative warehouse process overview: concept art of trucks, forklifts, storage racking, packing benches, and a dispatch dock. Stage names are in the text, not in the picture." loading="lazy" decoding="async">
           </picture>
         </div>
-        <figcaption class="process-caption">Fictional concept art for this overview. It is not a real site, a layout drawing, or an operating diagram.</figcaption>
+        <figcaption class="process-caption">Original concept art, kept as a design reference. The live 3D environment reconstructs this layout. It is not a real site or an operating diagram.</figcaption>
       </figure>
       <ol class="process-journey">
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Receiving</h3>
             <p>Goods arrive and are checked against delivery information.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="receiving">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Inspection and check-in</h3>
             <p>Loads and packaging are checked before entering storage.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="checkin">Enter this stage</button>
           </div>
         </li>
         <li class="process-stage process-stage-live">
@@ -208,6 +213,7 @@ h1,h2,h3,p{margin:0}
             <h3>Put-away and storage</h3>
             <p>Goods are moved into designated storage locations.</p>
             <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="putaway">Enter this stage</button>
           </div>
         </li>
         <li class="process-stage process-stage-live">
@@ -216,26 +222,31 @@ h1,h2,h3,p{margin:0}
             <h3>Picking</h3>
             <p>Items are retrieved to fulfil an order.</p>
             <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="picking">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Packing and consolidation</h3>
             <p>Items are checked, packed, and prepared for dispatch.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="packing">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Dispatch</h3>
             <p>Orders are staged, loaded, and sent to their destination.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="dispatch">Enter this stage</button>
           </div>
         </li>
       </ol>
       <div class="process-follow">
-        <p id="processScope" class="process-scope">The live 3D scene covers forklift and aisle safety during put-away and storage, and during picking. Receiving, inspection and check-in, packing, and dispatch are context only and are not playable stages.</p>
-        <a class="process-cta" href="#demo" aria-describedby="processScope">Explore this stage in 3D</a>
+        <p id="processScope" class="process-scope">The live 3D environment reconstructs the original warehouse process illustration: receiving, inspection and check-in, put-away and storage, picking, packing, and dispatch. Select a stage to enter that location. The original illustration remains as a design reference. This is a fictional teaching scene.</p>
+        <a class="process-cta" href="#demo" aria-describedby="processScope">Start Immersive Experience</a>
       </div>
     </div>
   </section>

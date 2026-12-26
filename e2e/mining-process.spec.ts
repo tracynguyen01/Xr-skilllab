@@ -1,16 +1,16 @@
 import { expect, test } from '@playwright/test'
 
 const stages = [
-  { title: 'Exploration and mine planning', text: 'Assess the deposit and plan the mine layout.', live: false },
-  { title: 'Drill and blast', text: 'Prepare rock for excavation under an approved mine plan.', live: false },
+  { title: 'Exploration and mine planning', text: 'Assess the deposit and plan the mine layout.', live: true },
+  { title: 'Drill and blast', text: 'Prepare rock for excavation under an approved mine plan.', live: true },
   { title: 'Load and haul', text: 'Move excavated material from the pit.', live: true },
   {
     title: 'Crush and process',
     text: 'Reduce and process material to recover the target product; exact processing varies by commodity.',
     live: true,
   },
-  { title: 'Stockpile and transport', text: 'Store and move product to the next stage or market.', live: false },
-  { title: 'Rehabilitation and closure', text: 'Progressively rehabilitate disturbed areas and plan for closure.', live: false },
+  { title: 'Stockpile and transport', text: 'Store and move product to the next stage or market.', live: true },
+  { title: 'Rehabilitation and closure', text: 'Progressively rehabilitate disturbed areas and plan for closure.', live: true },
 ]
 
 test('Mining end-to-end process journey sits above the 3D demo', async ({ page }) => {
@@ -54,7 +54,7 @@ test('Mining end-to-end process journey sits above the 3D demo', async ({ page }
   const contained = await img.evaluate((el) => getComputedStyle(el).objectFit)
   expect(contained).toBe('contain')
 
-  const cta = section.getByRole('link', { name: 'Explore this stage in 3D' })
+  const cta = section.getByRole('link', { name: 'Start Immersive Experience' })
   await expect(cta).toHaveAttribute('href', '#demo')
   const processTop = await section.evaluate((el) => el.getBoundingClientRect().top)
   const demoTop = await demo.evaluate((el) => el.getBoundingClientRect().top)

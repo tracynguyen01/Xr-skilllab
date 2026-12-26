@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test'
 
 const stages = [
-  { title: 'Receiving', text: 'Goods arrive and are checked against delivery information.', live: false },
-  { title: 'Inspection and check-in', text: 'Loads and packaging are checked before entering storage.', live: false },
+  { title: 'Receiving', text: 'Goods arrive and are checked against delivery information.', live: true },
+  { title: 'Inspection and check-in', text: 'Loads and packaging are checked before entering storage.', live: true },
   { title: 'Put-away and storage', text: 'Goods are moved into designated storage locations.', live: true },
   { title: 'Picking', text: 'Items are retrieved to fulfil an order.', live: true },
-  { title: 'Packing and consolidation', text: 'Items are checked, packed, and prepared for dispatch.', live: false },
-  { title: 'Dispatch', text: 'Orders are staged, loaded, and sent to their destination.', live: false },
+  { title: 'Packing and consolidation', text: 'Items are checked, packed, and prepared for dispatch.', live: true },
+  { title: 'Dispatch', text: 'Orders are staged, loaded, and sent to their destination.', live: true },
 ]
 
 test('Warehouse end-to-end process journey sits above the 3D demo', async ({ page }) => {
@@ -46,7 +46,7 @@ test('Warehouse end-to-end process journey sits above the 3D demo', async ({ pag
   expect(png.headers()['content-type']).toContain('image/png')
   expect(webp.headers()['content-type'] || '').toMatch(/image\/webp|application\/octet-stream/)
 
-  const cta = section.getByRole('link', { name: 'Explore this stage in 3D' })
+  const cta = section.getByRole('link', { name: 'Start Immersive Experience' })
   await expect(cta).toHaveAttribute('href', '#demo')
   const processTop = await section.evaluate((el) => el.getBoundingClientRect().top)
   const demoTop = await demo.evaluate((el) => el.getBoundingClientRect().top)

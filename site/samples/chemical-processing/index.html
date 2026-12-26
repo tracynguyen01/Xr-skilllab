@@ -67,6 +67,7 @@ h1,h2,h3,p{margin:0}
 .process-follow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:22px}
 .process-scope{flex:1 1 280px;max-width:740px;margin:0;color:#B6C4D6;font-size:15px;text-wrap:pretty}
 .process-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;background:#8B7CFF;color:#0B1220;font-size:16px;font-weight:700;text-align:center}
+.process-enter{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid #8B7CFF;background:transparent;color:#8B7CFF;font-size:12px;font-weight:700;cursor:pointer}
 .process-cta:hover,.process-cta:focus{background:#B0A6FF;color:#0B1220;text-decoration:none}
 @media (min-width:900px){.process-card h3{font-size:14px}}
 @media (min-width:1100px){.process-card h3{font-size:15px}.process-card p{font-size:14px}}
@@ -176,7 +177,7 @@ h1,h2,h3,p{margin:0}
 
   <section id="process" class="process-band" aria-labelledby="processTitle">
     <div class="process-section">
-      <p class="process-kicker">Where this scene sits</p>
+      <p class="process-kicker">Process navigator</p>
       <h2 id="processTitle">End-to-end process</h2>
       <p class="process-lede">A fictional illustrative educational overview of a chemical batch-plant concept. It is not a real plant procedure, a certification, AI coaching, or a live digital twin.</p>
       <figure class="process-figure">
@@ -186,7 +187,7 @@ h1,h2,h3,p{margin:0}
             <img src="../../assets/process/04-chemical-processing.png" width="1999" height="787" alt="Fictional illustrative overview of a chemical batch-plant concept: concept art of tanks, a reactor and pipework, drum storage, a small lab, and a packaging area. Stage names are in the text, not in the picture." loading="lazy" decoding="async">
           </picture>
         </div>
-        <figcaption class="process-caption">Fictional concept art for this overview. It is not a real plant, a layout drawing, or an operating diagram.</figcaption>
+        <figcaption class="process-caption">Original concept art, kept as a design reference. The live 3D environment reconstructs this layout. It is not a real site or an operating diagram.</figcaption>
       </figure>
       <ol class="process-journey">
         <li class="process-stage process-stage-live">
@@ -195,13 +196,16 @@ h1,h2,h3,p{margin:0}
             <h3>Receive and store raw materials</h3>
             <p>Materials arrive and are placed in designated storage.</p>
             <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="receive">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Verify and prepare a batch</h3>
             <p>Confirm material identity and prepare the planned batch.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="prepare">Enter this stage</button>
           </div>
         </li>
         <li class="process-stage process-stage-live">
@@ -210,33 +214,40 @@ h1,h2,h3,p{margin:0}
             <h3>Process and mix</h3>
             <p>Materials undergo the relevant batch process.</p>
             <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="process">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Sample and quality check</h3>
             <p>Product is checked against required quality criteria.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="sample">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Store finished product</h3>
             <p>Approved product is transferred to suitable finished-goods storage.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="finished">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Package and dispatch</h3>
             <p>Product is packaged, labelled, and sent onward.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="dispatch">Enter this stage</button>
           </div>
         </li>
       </ol>
       <div class="process-follow">
-        <p id="processScope" class="process-scope">The live 3D scene covers drum bays where materials sit in designated storage (receive and store raw materials), and a batch reactor with an agitator (process and mix). A sample point on the reactor shell, two process tanks in a bund, a transfer pump, and a wall board are also drawn; they are not a quality check, finished-goods storage, packaging, or a batch record. Material identification and segregation, vapour at the valve manifold, emergency-shower access, and relief-system integrity are scenario-awareness topics in this exercise. Verify and prepare a batch, sample and quality check, store finished product, and package and dispatch are context only and are not playable stages.</p>
-        <a class="process-cta" href="#demo" aria-describedby="processScope">Explore this stage in 3D</a>
+        <p id="processScope" class="process-scope">The live 3D environment reconstructs the original batch-plant illustration: tanker receipt, drum and tank storage, reactors and columns, laboratory, packing, and dispatch. Select a stage to enter that location. The original illustration remains as a design reference. This is a fictional teaching scene.</p>
+        <a class="process-cta" href="#demo" aria-describedby="processScope">Start Immersive Experience</a>
       </div>
     </div>
   </section>

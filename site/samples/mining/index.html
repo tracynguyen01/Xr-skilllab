@@ -67,6 +67,7 @@ h1,h2,h3,p{margin:0}
 .process-follow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:22px}
 .process-scope{flex:1 1 280px;max-width:740px;margin:0;color:#B6C4D6;font-size:15px;text-wrap:pretty}
 .process-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;background:#E07A3D;color:#0B1220;font-size:16px;font-weight:700;text-align:center}
+.process-enter{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border-radius:10px;border:1px solid #E07A3D;background:transparent;color:#E07A3D;font-size:12px;font-weight:700;cursor:pointer}
 .process-cta:hover,.process-cta:focus{background:#F0A06A;color:#0B1220;text-decoration:none}
 @media (min-width:900px){.process-card h3{font-size:14px}}
 @media (min-width:1100px){.process-card h3{font-size:15px}.process-card p{font-size:14px}}
@@ -176,7 +177,7 @@ h1,h2,h3,p{margin:0}
 
   <section id="process" class="process-band" aria-labelledby="processTitle">
     <div class="process-section">
-      <p class="process-kicker">Where this scene sits</p>
+      <p class="process-kicker">Process navigator</p>
       <h2 id="processTitle">End-to-end process</h2>
       <p class="process-lede">A fictional illustrative educational overview of an open-cut mining concept. It is not a real mine procedure, a certification, AI coaching, or a live digital twin.</p>
       <figure class="process-figure">
@@ -186,21 +187,25 @@ h1,h2,h3,p{margin:0}
             <img src="../../assets/process/03-mining.png" width="1993" height="789" alt="Fictional illustrative overview of an open-cut mining concept: concept art of a pit with trucks, a plant, stockpiles, rail cars, and a ship. Stage names are in the text, not in the picture." loading="lazy" decoding="async">
           </picture>
         </div>
-        <figcaption class="process-caption">Fictional concept art for this overview. It is not a real mine, a layout drawing, or an operating diagram.</figcaption>
+        <figcaption class="process-caption">Original concept art, kept as a design reference. The live 3D environment reconstructs this layout. It is not a real site or an operating diagram.</figcaption>
       </figure>
       <ol class="process-journey">
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Exploration and mine planning</h3>
             <p>Assess the deposit and plan the mine layout.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="exploration">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Drill and blast</h3>
             <p>Prepare rock for excavation under an approved mine plan.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="drillblast">Enter this stage</button>
           </div>
         </li>
         <li class="process-stage process-stage-live">
@@ -209,6 +214,7 @@ h1,h2,h3,p{margin:0}
             <h3>Load and haul</h3>
             <p>Move excavated material from the pit.</p>
             <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="loadhaul">Enter this stage</button>
           </div>
         </li>
         <li class="process-stage process-stage-live">
@@ -217,26 +223,31 @@ h1,h2,h3,p{margin:0}
             <h3>Crush and process</h3>
             <p>Reduce and process material to recover the target product; exact processing varies by commodity.</p>
             <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="crush">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Stockpile and transport</h3>
             <p>Store and move product to the next stage or market.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="stockpile">Enter this stage</button>
           </div>
         </li>
-        <li class="process-stage">
+        <li class="process-stage process-stage-live">
           <div class="process-rail" aria-hidden="true"><span class="process-num"></span></div>
           <div class="process-card">
             <h3>Rehabilitation and closure</h3>
             <p>Progressively rehabilitate disturbed areas and plan for closure.</p>
+            <p class="process-badge">In this 3D scene</p>
+            <button type="button" class="process-enter" data-process-stage="rehab">Enter this stage</button>
           </div>
         </li>
       </ol>
       <div class="process-follow">
-        <p id="processScope" class="process-scope">The live 3D scene covers a haul truck on the haul road, with a spur toward the crusher (load and haul), and a crusher where dust sits at the transfer and conveyors carry material onward (crush and process). A dig face, a decorative stockpile, and a short product-out pad are also drawn; they are not a mine plan, a drill-and-blast layout, or transport to market. Exploration and mine planning, drill and blast, stockpile and transport, and rehabilitation and closure are context only and are not playable stages.</p>
-        <a class="process-cta" href="#demo" aria-describedby="processScope">Explore this stage in 3D</a>
+        <p id="processScope" class="process-scope">The live 3D environment reconstructs the original open-cut illustration: pit, drill and blast, load and haul, crusher and plant, stockpiles, rail, port, and rehabilitated ground. Select a stage to enter that location. The original illustration remains as a design reference. This is a fictional teaching scene.</p>
+        <a class="process-cta" href="#demo" aria-describedby="processScope">Start Immersive Experience</a>
       </div>
     </div>
   </section>

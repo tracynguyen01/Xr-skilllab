@@ -16,11 +16,11 @@ The repository name is case-sensitive. Do not deploy this as `/xr-skilllab/`.
 
 - A **portal landing** (`site/index.html`) with one featured lesson at a time and a Fields menu for every lesson (`site/portfolio-menu.js`, `site/samples.json`)
 - Shared training HUD: `site/shared/scene-ui.js` + `scene-ui.css`
-- [Warehouse Safety](site/samples/xr-skilllab/index.html) — warehouse safety training concept (3D + 2D fallback, scoring, results). URL stays `/samples/xr-skilllab/`
+- [Warehouse Safety](site/samples/xr-skilllab/index.html) — connected six-stage warehouse (receiving through dispatch) with 3D + 2D fallback, scoring, and results. URL stays `/samples/xr-skilllab/`
 - [Oil & Gas](site/samples/oil-gas/index.html), [Mining](site/samples/mining/index.html), [Chemical processing](site/samples/chemical-processing/index.html) — same training pattern on **fictional** industry floors
 - [TwinInspect](site/samples/twininspect/index.html) — **concept** remote inspection of a **fictional** home model (not a live scan or connected twin)
 
-The four industry lessons score in each sample’s `content.js`: **15** points for assessing a hazard and **10** more for the preferred action, out of **100**. Decoys do not score. Unit coverage: `site/samples/score.test.js`.
+Oil & Gas, Mining, and Chemical processing score in each sample’s `content.js`: **15** points for assessing a hazard and **10** more for the preferred action, out of **100**. Warehouse Safety uses the same 15 + 10 raw points, then scales the total to **100** from the number of hazards across the six stages. Decoys do not score. Unit coverage: `site/samples/score.test.js`.
 
 Results use a **Scenario Coach** label for **rules-based** guided feedback (location / attempt-derived copy). That is **not** AI coaching. See [docs/ai-coach.md](docs/ai-coach.md) and [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 

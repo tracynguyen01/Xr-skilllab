@@ -300,7 +300,7 @@ test.describe('a11y and responsive — all samples', () => {
 
       await expectFocusRingOn(page, /^Menu$/i, `${sample.title} Menu`)
 
-      const startName = sample.slug === 'twininspect' ? /Start the demo/i : /Start the Simulation/i
+      const startName = sample.slug === 'twininspect' ? /Start the demo/i : sample.slug === 'xr-skilllab' ? /Start Immersive Experience/i : /Start the Simulation/i
       await expectFocusRingOn(page, startName, `${sample.title} Start`)
 
       // Open the intro so Begin in 2D (or TwinInspect’s 2D plan) is on the page.
@@ -332,7 +332,7 @@ test.describe('a11y and responsive — all samples', () => {
       await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible({ timeout: 20000 })
 
       // Open the demo so toolbars / drawers mount their icon buttons.
-      const start = page.getByRole('button', { name: /Start the (demo|Simulation)/i }).first()
+      const start = page.getByRole('button', { name: /Start the (demo|Simulation)|Start Immersive Experience/i }).first()
       if (await start.isVisible()) await start.click()
 
       const unnamed = await page.evaluate(() => {
@@ -437,7 +437,8 @@ test.describe('no WebGL → 2D path', () => {
       await page.setViewportSize({ width: 1280, height: 900 })
       await page.goto(`/${sample.href}`)
       await page.evaluate((slug) => sessionStorage.setItem(`xr-scene-briefing:${slug}`, '1'), sample.slug)
-      await page.getByRole('button', { name: 'Start the Simulation' }).click()
+      const startName = sample.slug === 'xr-skilllab' ? 'Start Immersive Experience' : 'Start the Simulation'
+      await page.getByRole('button', { name: startName }).first().click()
       // Without WebGL the intro primary CTA is Begin in 2D (or equivalent).
       const begin = page.getByRole('button', { name: /Begin in 2D|Use 2D Inspector/i })
       await expect(begin).toBeVisible({ timeout: 20000 })

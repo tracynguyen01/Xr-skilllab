@@ -41,8 +41,8 @@ Each demo ships its **own** `support.js` (Fable/React runtime copy) and scene sc
 
 ## What the training demos actually do
 
-1. Learner inspects hazards (3D or 2D).
-2. Choices are scored by **fixed rules** in that sample’s `content.js` (`score()`).
+1. Learner inspects hazards (3D or 2D). Warehouse Safety uses one connected six-stage environment.
+2. Choices are scored by **fixed rules** in that sample’s `content.js` (`score()`). Warehouse raw points are scaled to 100.
 3. Results show a transparent breakdown and a **Scenario Coach** block that is **rules-based** guided feedback (location / attempt-derived copy). It is **not** an LLM, **not** certification, and **not** live twin telemetry.
 
 Evidence: `site/samples/score.test.js`; e2e `* explainable results, missed list, and confirm reset`.

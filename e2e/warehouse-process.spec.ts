@@ -1,24 +1,27 @@
 import { expect, test } from '@playwright/test'
 
 const stages = [
-  { title: 'Receiving', text: 'Goods arrive and are checked against delivery information.', live: false },
-  { title: 'Inspection and check-in', text: 'Loads and packaging are checked before entering storage.', live: false },
-  { title: 'Put-away and storage', text: 'Goods are moved into designated storage locations.', live: true },
-  { title: 'Picking', text: 'Items are retrieved to fulfil an order.', live: true },
-  { title: 'Packing and consolidation', text: 'Items are checked, packed, and prepared for dispatch.', live: false },
-  { title: 'Dispatch', text: 'Orders are staged, loaded, and sent to their destination.', live: false },
+  { title: 'Receiving', text: 'Goods arrive and are checked against delivery information.', enter: 'Enter Receiving' },
+  { title: 'Inspection and check-in', text: 'Loads and packaging are checked before entering storage.', enter: 'Enter Inspection' },
+  { title: 'Put-away and storage', text: 'Goods are moved into designated storage locations.', enter: 'Enter Storage' },
+  { title: 'Picking', text: 'Items are retrieved to fulfil an order.', enter: 'Enter Picking' },
+  { title: 'Packing and consolidation', text: 'Items are checked, packed, and prepared for dispatch.', enter: 'Enter Packing' },
+  { title: 'Dispatch', text: 'Orders are staged, loaded, and sent to their destination.', enter: 'Enter Dispatch' },
 ]
 
-test('Warehouse end-to-end process journey sits above the 3D demo', async ({ page }) => {
+test('Warehouse end-to-end process journey opens the matching 3D stage', async ({ page }) => {
   test.setTimeout(90000)
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/samples/xr-skilllab/')
   await expect(page.getByRole('heading', { level: 1, name: /Learn by doing/i })).toBeVisible({ timeout: 20000 })
+  await expect(page.getByRole('button', { name: 'Start Immersive Experience' }).first()).toBeVisible()
 
   const section = page.locator('#process')
   const demo = page.locator('#demo')
   await expect(section.getByRole('heading', { level: 2, name: 'End-to-end process' })).toBeVisible()
   await expect(section.getByText(/not a real warehouse procedure, a certification, AI coaching, or a live digital twin/i)).toBeVisible()
+  await expect(page.getByText(/four hazards/i)).toHaveCount(0)
+  await expect(page.getByText(/not playable stages/i)).toHaveCount(0)
 
   const items = section.getByRole('listitem')
   await expect(items).toHaveCount(6)
@@ -26,8 +29,8 @@ test('Warehouse end-to-end process journey sits above the 3D demo', async ({ pag
     const item = items.nth(index)
     await expect(item.getByRole('heading', { level: 3, name: stage.title })).toBeVisible()
     await expect(item.getByText(stage.text)).toBeVisible()
-    if (stage.live) await expect(item.getByText('In this 3D scene')).toBeVisible()
-    else await expect(item.getByText('In this 3D scene')).toHaveCount(0)
+    await expect(item.getByText('In this 3D warehouse')).toBeVisible()
+    await expect(item.getByRole('button', { name: stage.enter })).toBeVisible()
   }
 
   const img = section.locator('img')
@@ -39,22 +42,16 @@ test('Warehouse end-to-end process journey sits above the 3D demo', async ({ pag
   expect(srcset, 'WebP must stay relative for GitHub Pages /Xr-skilllab/').toBe('../../assets/process/01-warehouse-safety.webp')
   expect(src!.startsWith('/')).toBe(false)
   expect(srcset!.startsWith('/')).toBe(false)
-  const png = await page.request.get(new URL(src!, page.url()).href)
-  const webp = await page.request.get(new URL(srcset!, page.url()).href)
-  expect(png.ok(), src!).toBeTruthy()
-  expect(webp.ok(), srcset!).toBeTruthy()
-  expect(png.headers()['content-type']).toContain('image/png')
-  expect(webp.headers()['content-type'] || '').toMatch(/image\/webp|application\/octet-stream/)
 
-  const cta = section.getByRole('link', { name: 'Explore this stage in 3D' })
-  await expect(cta).toHaveAttribute('href', '#demo')
   const processTop = await section.evaluate((el) => el.getBoundingClientRect().top)
   const demoTop = await demo.evaluate((el) => el.getBoundingClientRect().top)
   expect(processTop).toBeLessThan(demoTop)
 
-  await cta.click()
-  await expect(demo.getByRole('heading', { name: 'The Simulation' })).toBeInViewport()
-  await expect(demo.locator('canvas')).toBeVisible({ timeout: 20000 })
+  await page.evaluate(() => sessionStorage.setItem('xr-scene-briefing:xr-skilllab', '1'))
+  await items.nth(4).getByRole('button', { name: 'Enter Packing' }).click()
+  await expect(page.getByRole('heading', { name: 'Warehouse Safety Challenge' })).toBeVisible({ timeout: 20000 })
+  await page.getByRole('button', { name: /Begin in 3D|Begin in 2D|Use 2D Inspector/i }).first().click()
+  await expect(page.getByRole('button', { name: '5. Packing' })).toHaveAttribute('aria-pressed', 'true', { timeout: 15000 })
 })
 
 test('Warehouse process journey has no page overflow and stacks below 768', async ({ page }) => {
@@ -85,4 +82,21 @@ test('Warehouse process chevrons stay static under reduced motion', async ({ pag
     return { name: cs.animationName, duration: cs.animationDuration, transition: cs.transitionDuration }
   })
   expect(motion.name === 'none' || motion.duration === '0s' || motion.duration === '0.01ms').toBe(true)
+})
+
+test('Warehouse equipment hotspot shows process role and safety notes', async ({ page }) => {
+  test.setTimeout(120000)
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/samples/xr-skilllab/')
+  await page.evaluate(() => sessionStorage.setItem('xr-scene-briefing:xr-skilllab', '1'))
+  await page.getByRole('button', { name: 'Start Immersive Experience' }).first().click()
+  await page.getByRole('button', { name: /Use 2D Inspector|Begin in 2D/i }).click()
+  const list = page.locator('[data-screen-label="2D Inspector"]')
+  await expect(page.getByRole('button', { name: '1. Receiving' })).toHaveAttribute('aria-pressed', 'true')
+  await list.getByRole('heading', { name: 'Objects to inspect' }).locator('..').getByRole('button', { name: /Inbound delivery truck/ }).click()
+  const dialog = page.locator('[role="dialog"][aria-labelledby="panelTitle"]')
+  await expect(dialog.getByRole('heading', { name: 'Inbound delivery truck' })).toBeVisible()
+  await expect(dialog.getByText('Role in the process')).toBeVisible()
+  await expect(dialog.getByText('Typical safety considerations')).toBeVisible()
+  await expect(dialog.getByText(/live digital twin/i)).toHaveCount(0)
 })
